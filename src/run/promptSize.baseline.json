@@ -1,0 +1,1147 @@
+{
+  "commit": "32485ee",
+  "setups": {
+    "big5": {
+      "calls": 196,
+      "avg": {
+        "inputChars": 34289.3,
+        "systemChars": 25345.8,
+        "schemaChars": 1504,
+        "historyChars": 8146,
+        "historyTurns": 9,
+        "replyChars": 1294,
+        "newestChars": 797.6,
+        "readChars": 31578.3,
+        "writeChars": 1913.5,
+        "freshChars": 797.6,
+        "YOU SEE": 433.8,
+        "YOU HEAR:": 12.8,
+        "RESULTS OF YOUR LAST ACTIONS:": 72.4,
+        "EVENTS:": 4.9,
+        "MESSAGES FROM THE SKY": 0,
+        "UPCOMING:": 0,
+        "PEOPLE:": 0,
+        "YOU REMEMBER:": 0,
+        "TO-DO:": 0
+      },
+      "maxInputChars": 43554
+    },
+    "full2": {
+      "calls": 80,
+      "avg": {
+        "inputChars": 33802,
+        "systemChars": 24075.5,
+        "schemaChars": 1442,
+        "historyChars": 8878.1,
+        "historyTurns": 9,
+        "replyChars": 1285.8,
+        "newestChars": 848.4,
+        "readChars": 31002.4,
+        "writeChars": 1951.2,
+        "freshChars": 848.4,
+        "YOU SEE": 526,
+        "YOU HEAR:": 9.2,
+        "RESULTS OF YOUR LAST ACTIONS:": 60.4,
+        "EVENTS:": 1.9,
+        "MESSAGES FROM THE SKY": 0,
+        "UPCOMING:": 0,
+        "PEOPLE:": 0,
+        "YOU REMEMBER:": 0,
+        "TO-DO:": 0
+      },
+      "maxInputChars": 40415
+    }
+  },
+  "allOn": {
+    "systemChars": 29444,
+    "manualChars": 26781,
+    "schemaChars": 1727,
+    "tools": [
+      {
+        "name": "accept_relationship",
+        "kind": "instant",
+        "params": [
+          "agent"
+        ],
+        "required": [
+          "agent"
+        ]
+      },
+      {
+        "name": "accept_trade",
+        "kind": "activity",
+        "params": [
+          "offer"
+        ],
+        "required": [
+          "offer"
+        ]
+      },
+      {
+        "name": "add_todo",
+        "kind": "instant",
+        "params": [
+          "text"
+        ],
+        "required": [
+          "text"
+        ]
+      },
+      {
+        "name": "arrange",
+        "kind": "activity",
+        "params": [
+          "shape"
+        ],
+        "required": [
+          "shape"
+        ]
+      },
+      {
+        "name": "arrest",
+        "kind": "activity",
+        "params": [
+          "agent"
+        ],
+        "required": [
+          "agent"
+        ]
+      },
+      {
+        "name": "ask_out",
+        "kind": "instant",
+        "params": [
+          "agent"
+        ],
+        "required": [
+          "agent"
+        ]
+      },
+      {
+        "name": "attack",
+        "kind": "activity",
+        "params": [
+          "target"
+        ],
+        "required": [
+          "target"
+        ]
+      },
+      {
+        "name": "bathe",
+        "kind": "activity",
+        "params": [
+          "minutes"
+        ],
+        "required": []
+      },
+      {
+        "name": "break_up",
+        "kind": "instant",
+        "params": [
+          "agent"
+        ],
+        "required": [
+          "agent"
+        ]
+      },
+      {
+        "name": "build",
+        "kind": "activity",
+        "params": [
+          "material",
+          "at",
+          "height"
+        ],
+        "required": [
+          "material",
+          "at"
+        ]
+      },
+      {
+        "name": "build_sandcastle",
+        "kind": "activity",
+        "params": [],
+        "required": []
+      },
+      {
+        "name": "buy",
+        "kind": "activity",
+        "params": [
+          "item_kind"
+        ],
+        "required": [
+          "item_kind"
+        ]
+      },
+      {
+        "name": "call_vote",
+        "kind": "activity",
+        "params": [
+          "question",
+          "options"
+        ],
+        "required": [
+          "question",
+          "options"
+        ]
+      },
+      {
+        "name": "cast_vote",
+        "kind": "activity",
+        "params": [
+          "vote",
+          "option"
+        ],
+        "required": [
+          "vote",
+          "option"
+        ]
+      },
+      {
+        "name": "check_map",
+        "kind": "instant",
+        "params": [],
+        "required": []
+      },
+      {
+        "name": "check_reports",
+        "kind": "instant",
+        "params": [],
+        "required": []
+      },
+      {
+        "name": "chop",
+        "kind": "activity",
+        "params": [
+          "target"
+        ],
+        "required": [
+          "target"
+        ]
+      },
+      {
+        "name": "climb_tree",
+        "kind": "activity",
+        "params": [
+          "target"
+        ],
+        "required": [
+          "target"
+        ]
+      },
+      {
+        "name": "cook",
+        "kind": "activity",
+        "params": [
+          "item"
+        ],
+        "required": [
+          "item"
+        ]
+      },
+      {
+        "name": "craft",
+        "kind": "activity",
+        "params": [
+          "recipe"
+        ],
+        "required": [
+          "recipe"
+        ]
+      },
+      {
+        "name": "create_event",
+        "kind": "instant",
+        "params": [
+          "title",
+          "place",
+          "time"
+        ],
+        "required": [
+          "title",
+          "place",
+          "time"
+        ]
+      },
+      {
+        "name": "decline_relationship",
+        "kind": "instant",
+        "params": [
+          "agent"
+        ],
+        "required": [
+          "agent"
+        ]
+      },
+      {
+        "name": "decline_trade",
+        "kind": "instant",
+        "params": [
+          "offer"
+        ],
+        "required": [
+          "offer"
+        ]
+      },
+      {
+        "name": "dig",
+        "kind": "activity",
+        "params": [
+          "at"
+        ],
+        "required": [
+          "at"
+        ]
+      },
+      {
+        "name": "dive",
+        "kind": "activity",
+        "params": [],
+        "required": []
+      },
+      {
+        "name": "done_todo",
+        "kind": "instant",
+        "params": [
+          "n"
+        ],
+        "required": [
+          "n"
+        ]
+      },
+      {
+        "name": "drink",
+        "kind": "activity",
+        "params": [
+          "source"
+        ],
+        "required": []
+      },
+      {
+        "name": "drop",
+        "kind": "instant",
+        "params": [
+          "item"
+        ],
+        "required": []
+      },
+      {
+        "name": "eat",
+        "kind": "instant",
+        "params": [
+          "item"
+        ],
+        "required": [
+          "item"
+        ]
+      },
+      {
+        "name": "examine",
+        "kind": "instant",
+        "params": [
+          "target"
+        ],
+        "required": [
+          "target"
+        ]
+      },
+      {
+        "name": "feed",
+        "kind": "activity",
+        "params": [
+          "agent",
+          "item"
+        ],
+        "required": [
+          "agent",
+          "item"
+        ]
+      },
+      {
+        "name": "fish",
+        "kind": "activity",
+        "params": [],
+        "required": []
+      },
+      {
+        "name": "follow",
+        "kind": "activity",
+        "params": [
+          "agent",
+          "seconds"
+        ],
+        "required": [
+          "agent"
+        ]
+      },
+      {
+        "name": "forage",
+        "kind": "activity",
+        "params": [],
+        "required": []
+      },
+      {
+        "name": "forgive",
+        "kind": "instant",
+        "params": [
+          "agent"
+        ],
+        "required": [
+          "agent"
+        ]
+      },
+      {
+        "name": "form_group",
+        "kind": "instant",
+        "params": [
+          "name"
+        ],
+        "required": [
+          "name"
+        ]
+      },
+      {
+        "name": "gesture",
+        "kind": "activity",
+        "params": [
+          "kind",
+          "target"
+        ],
+        "required": [
+          "kind"
+        ]
+      },
+      {
+        "name": "give",
+        "kind": "activity",
+        "params": [
+          "item",
+          "to"
+        ],
+        "required": [
+          "item",
+          "to"
+        ]
+      },
+      {
+        "name": "go_to",
+        "kind": "activity",
+        "params": [
+          "target",
+          "run"
+        ],
+        "required": [
+          "target"
+        ]
+      },
+      {
+        "name": "help_up",
+        "kind": "activity",
+        "params": [
+          "agent"
+        ],
+        "required": [
+          "agent"
+        ]
+      },
+      {
+        "name": "hide",
+        "kind": "activity",
+        "params": [],
+        "required": []
+      },
+      {
+        "name": "hold_hands",
+        "kind": "activity",
+        "params": [
+          "agent"
+        ],
+        "required": [
+          "agent"
+        ]
+      },
+      {
+        "name": "invite",
+        "kind": "instant",
+        "params": [
+          "agent",
+          "event"
+        ],
+        "required": [
+          "agent",
+          "event"
+        ]
+      },
+      {
+        "name": "invite_home",
+        "kind": "instant",
+        "params": [
+          "agent"
+        ],
+        "required": [
+          "agent"
+        ]
+      },
+      {
+        "name": "join_group",
+        "kind": "instant",
+        "params": [
+          "name"
+        ],
+        "required": [
+          "name"
+        ]
+      },
+      {
+        "name": "juggle",
+        "kind": "activity",
+        "params": [
+          "seconds"
+        ],
+        "required": []
+      },
+      {
+        "name": "jump",
+        "kind": "activity",
+        "params": [],
+        "required": []
+      },
+      {
+        "name": "kick",
+        "kind": "activity",
+        "params": [
+          "item",
+          "direction",
+          "target",
+          "strength"
+        ],
+        "required": [
+          "item"
+        ]
+      },
+      {
+        "name": "kiss",
+        "kind": "activity",
+        "params": [
+          "agent"
+        ],
+        "required": [
+          "agent"
+        ]
+      },
+      {
+        "name": "leave_group",
+        "kind": "instant",
+        "params": [],
+        "required": []
+      },
+      {
+        "name": "lend",
+        "kind": "activity",
+        "params": [
+          "agent",
+          "item"
+        ],
+        "required": [
+          "agent",
+          "item"
+        ]
+      },
+      {
+        "name": "light_fire",
+        "kind": "activity",
+        "params": [
+          "target"
+        ],
+        "required": [
+          "target"
+        ]
+      },
+      {
+        "name": "light_torch",
+        "kind": "instant",
+        "params": [],
+        "required": []
+      },
+      {
+        "name": "list_todos",
+        "kind": "instant",
+        "params": [],
+        "required": []
+      },
+      {
+        "name": "listen",
+        "kind": "instant",
+        "params": [],
+        "required": []
+      },
+      {
+        "name": "look_around",
+        "kind": "instant",
+        "params": [],
+        "required": []
+      },
+      {
+        "name": "look_at",
+        "kind": "instant",
+        "params": [
+          "target"
+        ],
+        "required": [
+          "target"
+        ]
+      },
+      {
+        "name": "make_instrument",
+        "kind": "activity",
+        "params": [
+          "kind"
+        ],
+        "required": [
+          "kind"
+        ]
+      },
+      {
+        "name": "make_soup",
+        "kind": "activity",
+        "params": [],
+        "required": []
+      },
+      {
+        "name": "mine",
+        "kind": "activity",
+        "params": [
+          "at"
+        ],
+        "required": [
+          "at"
+        ]
+      },
+      {
+        "name": "move_in",
+        "kind": "instant",
+        "params": [
+          "agent"
+        ],
+        "required": [
+          "agent"
+        ]
+      },
+      {
+        "name": "name_place",
+        "kind": "instant",
+        "params": [
+          "name"
+        ],
+        "required": [
+          "name"
+        ]
+      },
+      {
+        "name": "offer_trade",
+        "kind": "instant",
+        "params": [
+          "agent",
+          "give",
+          "want"
+        ],
+        "required": [
+          "agent",
+          "give",
+          "want"
+        ]
+      },
+      {
+        "name": "pay",
+        "kind": "activity",
+        "params": [
+          "agent",
+          "coins"
+        ],
+        "required": [
+          "agent",
+          "coins"
+        ]
+      },
+      {
+        "name": "pick",
+        "kind": "activity",
+        "params": [
+          "target"
+        ],
+        "required": [
+          "target"
+        ]
+      },
+      {
+        "name": "pick_flowers",
+        "kind": "activity",
+        "params": [
+          "at"
+        ],
+        "required": []
+      },
+      {
+        "name": "pick_up",
+        "kind": "activity",
+        "params": [
+          "item"
+        ],
+        "required": [
+          "item"
+        ]
+      },
+      {
+        "name": "place_block",
+        "kind": "activity",
+        "params": [
+          "item",
+          "at"
+        ],
+        "required": [
+          "item",
+          "at"
+        ]
+      },
+      {
+        "name": "plan_day",
+        "kind": "instant",
+        "params": [
+          "blocks"
+        ],
+        "required": [
+          "blocks"
+        ]
+      },
+      {
+        "name": "plant",
+        "kind": "activity",
+        "params": [
+          "seed",
+          "at"
+        ],
+        "required": [
+          "seed"
+        ]
+      },
+      {
+        "name": "plant_tree",
+        "kind": "activity",
+        "params": [],
+        "required": []
+      },
+      {
+        "name": "play_music",
+        "kind": "activity",
+        "params": [
+          "seconds"
+        ],
+        "required": []
+      },
+      {
+        "name": "point_at",
+        "kind": "instant",
+        "params": [
+          "target"
+        ],
+        "required": [
+          "target"
+        ]
+      },
+      {
+        "name": "post_notice",
+        "kind": "activity",
+        "params": [
+          "text"
+        ],
+        "required": [
+          "text"
+        ]
+      },
+      {
+        "name": "pray",
+        "kind": "instant",
+        "params": [
+          "text"
+        ],
+        "required": [
+          "text"
+        ]
+      },
+      {
+        "name": "propose_partnership",
+        "kind": "instant",
+        "params": [
+          "agent"
+        ],
+        "required": [
+          "agent"
+        ]
+      },
+      {
+        "name": "put_in",
+        "kind": "activity",
+        "params": [
+          "item",
+          "container"
+        ],
+        "required": [
+          "item",
+          "container"
+        ]
+      },
+      {
+        "name": "put_out_fire",
+        "kind": "activity",
+        "params": [
+          "target"
+        ],
+        "required": [
+          "target"
+        ]
+      },
+      {
+        "name": "react",
+        "kind": "instant",
+        "params": [
+          "post",
+          "word"
+        ],
+        "required": [
+          "post",
+          "word"
+        ]
+      },
+      {
+        "name": "read_board",
+        "kind": "instant",
+        "params": [],
+        "required": []
+      },
+      {
+        "name": "read_book",
+        "kind": "activity",
+        "params": [
+          "title"
+        ],
+        "required": [
+          "title"
+        ]
+      },
+      {
+        "name": "read_mind",
+        "kind": "instant",
+        "params": [
+          "agent"
+        ],
+        "required": [
+          "agent"
+        ]
+      },
+      {
+        "name": "read_notebook",
+        "kind": "instant",
+        "params": [],
+        "required": []
+      },
+      {
+        "name": "release",
+        "kind": "instant",
+        "params": [
+          "agent"
+        ],
+        "required": [
+          "agent"
+        ]
+      },
+      {
+        "name": "report_crime",
+        "kind": "activity",
+        "params": [
+          "suspect",
+          "what"
+        ],
+        "required": [
+          "suspect",
+          "what"
+        ]
+      },
+      {
+        "name": "roll_dice",
+        "kind": "instant",
+        "params": [
+          "sides"
+        ],
+        "required": []
+      },
+      {
+        "name": "sail",
+        "kind": "activity",
+        "params": [
+          "destination"
+        ],
+        "required": [
+          "destination"
+        ]
+      },
+      {
+        "name": "say",
+        "kind": "instant",
+        "params": [
+          "text"
+        ],
+        "required": [
+          "text"
+        ]
+      },
+      {
+        "name": "sell",
+        "kind": "activity",
+        "params": [
+          "item"
+        ],
+        "required": [
+          "item"
+        ]
+      },
+      {
+        "name": "set_fire",
+        "kind": "activity",
+        "params": [
+          "target"
+        ],
+        "required": [
+          "target"
+        ]
+      },
+      {
+        "name": "shoot_fire",
+        "kind": "instant",
+        "params": [
+          "target"
+        ],
+        "required": [
+          "target"
+        ]
+      },
+      {
+        "name": "shout",
+        "kind": "instant",
+        "params": [
+          "text"
+        ],
+        "required": [
+          "text"
+        ]
+      },
+      {
+        "name": "sing",
+        "kind": "instant",
+        "params": [
+          "text"
+        ],
+        "required": [
+          "text"
+        ]
+      },
+      {
+        "name": "sit",
+        "kind": "activity",
+        "params": [
+          "target"
+        ],
+        "required": []
+      },
+      {
+        "name": "skip_stone",
+        "kind": "activity",
+        "params": [
+          "direction"
+        ],
+        "required": []
+      },
+      {
+        "name": "sleep",
+        "kind": "activity",
+        "params": [],
+        "required": []
+      },
+      {
+        "name": "smash",
+        "kind": "activity",
+        "params": [
+          "target"
+        ],
+        "required": [
+          "target"
+        ]
+      },
+      {
+        "name": "squeeze_juice",
+        "kind": "activity",
+        "params": [],
+        "required": []
+      },
+      {
+        "name": "stop",
+        "kind": "instant",
+        "params": [],
+        "required": []
+      },
+      {
+        "name": "sway_mood",
+        "kind": "instant",
+        "params": [
+          "agent",
+          "feeling"
+        ],
+        "required": [
+          "agent",
+          "feeling"
+        ]
+      },
+      {
+        "name": "tag",
+        "kind": "activity",
+        "params": [
+          "agent"
+        ],
+        "required": [
+          "agent"
+        ]
+      },
+      {
+        "name": "take",
+        "kind": "activity",
+        "params": [
+          "item",
+          "from"
+        ],
+        "required": [
+          "item"
+        ]
+      },
+      {
+        "name": "take_out",
+        "kind": "activity",
+        "params": [
+          "item",
+          "container"
+        ],
+        "required": [
+          "item",
+          "container"
+        ]
+      },
+      {
+        "name": "tend",
+        "kind": "activity",
+        "params": [
+          "agent"
+        ],
+        "required": [
+          "agent"
+        ]
+      },
+      {
+        "name": "throw",
+        "kind": "instant",
+        "params": [
+          "item",
+          "direction",
+          "target",
+          "strength",
+          "angle"
+        ],
+        "required": [
+          "item"
+        ]
+      },
+      {
+        "name": "uninvite_home",
+        "kind": "instant",
+        "params": [
+          "agent"
+        ],
+        "required": [
+          "agent"
+        ]
+      },
+      {
+        "name": "use",
+        "kind": "instant",
+        "params": [
+          "item",
+          "target"
+        ],
+        "required": [
+          "item"
+        ]
+      },
+      {
+        "name": "wait",
+        "kind": "activity",
+        "params": [
+          "seconds"
+        ],
+        "required": [
+          "seconds"
+        ]
+      },
+      {
+        "name": "wake_up",
+        "kind": "activity",
+        "params": [
+          "agent"
+        ],
+        "required": [
+          "agent"
+        ]
+      },
+      {
+        "name": "whisper",
+        "kind": "activity",
+        "params": [
+          "agent",
+          "text"
+        ],
+        "required": [
+          "agent",
+          "text"
+        ]
+      },
+      {
+        "name": "write_in_sand",
+        "kind": "instant",
+        "params": [
+          "text"
+        ],
+        "required": [
+          "text"
+        ]
+      },
+      {
+        "name": "write_notebook",
+        "kind": "instant",
+        "params": [
+          "text",
+          "mode"
+        ],
+        "required": [
+          "text"
+        ]
+      },
+      {
+        "name": "write_sign",
+        "kind": "activity",
+        "params": [
+          "text"
+        ],
+        "required": [
+          "text"
+        ]
+      }
+    ]
+  }
+}

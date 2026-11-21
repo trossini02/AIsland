@@ -1,0 +1,11 @@
+﻿run_id,tool,agent_id,agent,model,provider,uses,refused,made_up
+20261114-202151-format-1-fixture,go_to,agent-1,Red,fake,fake,3,0,false
+20261114-202151-format-1-fixture,go_to,agent-2,Blue,fake,fake,3,0,false
+20261114-202151-format-1-fixture,look_around,agent-1,Red,fake,fake,3,0,false
+20261114-202151-format-1-fixture,look_around,agent-2,Blue,fake,fake,3,0,false
+20261114-202151-format-1-fixture,pick_up,agent-1,Red,fake,fake,3,0,false
+20261114-202151-format-1-fixture,pick_up,agent-2,Blue,fake,fake,3,0,false
+20261114-202151-format-1-fixture,throw,agent-1,Red,fake,fake,3,0,false
+20261114-202151-format-1-fixture,throw,agent-2,Blue,fake,fake,3,0,false
+20261114-202151-format-1-fixture,write_notebook,agent-1,Red,fake,fake,3,0,false
+20261114-202151-format-1-fixture,write_notebook,agent-2,Blue,fake,fake,3,0,false

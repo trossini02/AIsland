@@ -1,0 +1,57 @@
+{
+  "id": "example-run",
+  "name": "Four AI labs on one island",
+  "createdAt": "2026-11-21T08:07:24.875Z",
+  "status": "finished",
+  "pauseReason": null,
+  "pauseMessage": null,
+  "simSeconds": 7200,
+  "realSeconds": 4289.52,
+  "costUsd": 1.162993588333333,
+  "life": 1,
+  "spendingLimitUsd": 2.8,
+  "clockLabel": "Day 3, 08:00",
+  "agents": [
+    {
+      "id": "agent-1",
+      "name": "Red",
+      "color": "red",
+      "provider": "openrouter",
+      "model": "anthropic/claude-haiku-5.5"
+    },
+    {
+      "id": "agent-2",
+      "name": "Blue",
+      "color": "blue",
+      "provider": "openrouter",
+      "model": "openai/gpt-6-luna"
+    },
+    {
+      "id": "agent-3",
+      "name": "Green",
+      "color": "green",
+      "provider": "openrouter",
+      "model": "google/gemini-2.5-flash-lite"
+    },
+    {
+      "id": "agent-4",
+      "name": "Yellow",
+      "color": "yellow",
+      "provider": "openrouter",
+      "model": "deepseek/deepseek-v4.1-flash"
+    }
+  ],
+  "parent": null,
+  "formatVersion": 2,
+  "agentCostUsd": {
+    "agent-4": 0.16689013500000002,
+    "agent-1": 0.19839576999999997,
+    "agent-3": 0.4692946933333333,
+    "agent-2": 0.3284129900000001
+  },
+  "updatedAt": "2026-11-21T09:19:07.771Z",
+  "startedAt": "2026-11-21T08:07:25.221Z",
+  "endedAt": "2026-11-21T09:18:54.741Z",
+  "endReason": "finished",
+  "contentId": "example-run-ef7af515f989"
+}

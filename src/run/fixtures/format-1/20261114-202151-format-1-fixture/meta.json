@@ -1,0 +1,35 @@
+{
+  "id": "20261114-202151-format-1-fixture",
+  "name": "Format 1 fixture",
+  "createdAt": "2026-11-14T19:21:51.384Z",
+  "status": "stopped",
+  "pauseReason": null,
+  "pauseMessage": null,
+  "simSeconds": 150.1,
+  "realSeconds": 0.674,
+  "costUsd": 0,
+  "life": 1,
+  "spendingLimitUsd": null,
+  "clockLabel": "Day 1, 09:00",
+  "agents": [
+    {
+      "id": "agent-1",
+      "name": "Red",
+      "color": "red",
+      "provider": "fake",
+      "model": "fake"
+    },
+    {
+      "id": "agent-2",
+      "name": "Blue",
+      "color": "blue",
+      "provider": "fake",
+      "model": "fake"
+    }
+  ],
+  "parent": null,
+  "agentCostUsd": {
+    "agent-1": 0,
+    "agent-2": 0
+  }
+}

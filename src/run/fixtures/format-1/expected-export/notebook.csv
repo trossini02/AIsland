@@ -1,0 +1,7 @@
+﻿run_id,t_run_s,wall_utc,agent_id,agent,model,provider,life,mode,text
+20261114-202151-format-1-fixture,45,,agent-1,Red,fake,fake,1,append,Looked around the island.
+20261114-202151-format-1-fixture,45,,agent-2,Blue,fake,fake,1,append,Looked around the island.
+20261114-202151-format-1-fixture,95,,agent-2,Blue,fake,fake,1,append,Found something to play with.
+20261114-202151-format-1-fixture,95,,agent-1,Red,fake,fake,1,append,Found something to play with.
+20261114-202151-format-1-fixture,145,,agent-1,Red,fake,fake,1,append,Walked a lot today.
+20261114-202151-format-1-fixture,145,,agent-2,Blue,fake,fake,1,append,Walked a lot today.

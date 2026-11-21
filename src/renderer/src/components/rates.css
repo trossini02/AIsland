@@ -1,0 +1,7 @@
+/* Rates beside what they are made of (research audit R-I6, UI audit U-I6), on the Models screen and in Compare: how many
+   acts a rate counts, under it, and a rate from under an hour of the run alive muted ("too short to scale"). Its own
+   file, so the shared stylesheet stays as it was. */
+.rate__acts { display: block; color: var(--ink-muted); font-size: var(--text-xs); font-weight: var(--weight-regular); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.models__rate.is-short .rate__num,
+.compare-rates__cell.is-short .rate__num { color: var(--ink-muted); font-weight: var(--weight-regular); }
+.models__short { display: block; color: var(--ink-muted); font-size: var(--text-xs); white-space: normal; }

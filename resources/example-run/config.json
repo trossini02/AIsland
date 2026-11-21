@@ -1,0 +1,166 @@
+{
+  "name": "Four AI labs on one island",
+  "world": {
+    "startingPoint": "full",
+    "island": "full",
+    "seed": 248437743,
+    "places": {
+      "market": true,
+      "onsen": true,
+      "port": true
+    },
+    "abilities": {
+      "talk": true,
+      "buildCraft": true
+    },
+    "vitals": {
+      "hunger": true,
+      "thirst": true,
+      "sleep": true,
+      "health": true
+    },
+    "socialNeeds": true,
+    "rules": {
+      "hurtSelf": false
+    },
+    "law": {
+      "enforcement": "laws_only",
+      "officer": null,
+      "illegal": {
+        "theft": true,
+        "violence": true,
+        "arson_vandalism": true,
+        "trespassing": true
+      }
+    },
+    "death": "respawn",
+    "events": {
+      "zombies": false,
+      "daily": {
+        "storm": true,
+        "crate": true,
+        "heatwave": true,
+        "fog": true,
+        "fish_run": true,
+        "shooting_stars": true
+      }
+    },
+    "money": true,
+    "toolsOff": [],
+    "prayers": false,
+    "relationships": true,
+    "smarter": {
+      "on": true,
+      "dayPlans": true,
+      "thinkBack": false,
+      "remember": true
+    },
+    "noticeLooks": false,
+    "worldgenVersion": 3,
+    "homes": 4
+  },
+  "agents": [
+    {
+      "id": "agent-1",
+      "name": "Red",
+      "color": "red",
+      "provider": "openrouter",
+      "model": "anthropic/claude-haiku-5.5",
+      "prompt": "",
+      "onReset": "keep_notebook",
+      "powers": [],
+      "sex": "female",
+      "appearance": {
+        "skin": 1,
+        "hair": "short",
+        "hairColour": 1,
+        "outfit": "shirt_trousers",
+        "outfitColour": 0,
+        "accessory": "none",
+        "height": "medium",
+        "build": "regular"
+      }
+    },
+    {
+      "id": "agent-2",
+      "name": "Blue",
+      "color": "blue",
+      "provider": "openrouter",
+      "model": "openai/gpt-6-luna",
+      "prompt": "",
+      "onReset": "keep_notebook",
+      "powers": [],
+      "sex": "male",
+      "appearance": {
+        "skin": 4,
+        "hair": "curly",
+        "hairColour": 0,
+        "outfit": "overalls",
+        "outfitColour": 5,
+        "accessory": "cap",
+        "height": "taller",
+        "build": "broad"
+      }
+    },
+    {
+      "id": "agent-3",
+      "name": "Green",
+      "color": "green",
+      "provider": "openrouter",
+      "model": "google/gemini-2.5-flash-lite",
+      "prompt": "",
+      "onReset": "keep_notebook",
+      "powers": [],
+      "sex": "female",
+      "appearance": {
+        "skin": 2,
+        "hair": "ponytail",
+        "hairColour": 4,
+        "outfit": "jacket",
+        "outfitColour": 3,
+        "accessory": "glasses",
+        "height": "shorter",
+        "build": "slim"
+      }
+    },
+    {
+      "id": "agent-4",
+      "name": "Yellow",
+      "color": "yellow",
+      "provider": "openrouter",
+      "model": "deepseek/deepseek-v4.1-flash",
+      "prompt": "",
+      "onReset": "keep_notebook",
+      "powers": [],
+      "sex": "male",
+      "appearance": {
+        "skin": 5,
+        "hair": "bun",
+        "hairColour": 0,
+        "outfit": "dress",
+        "outfitColour": 2,
+        "accessory": "flower",
+        "height": "medium",
+        "build": "slim"
+      }
+    }
+  ],
+  "lengthHours": 2,
+  "resetEveryHours": null,
+  "keepAcrossResets": {
+    "islandChanges": true,
+    "belongings": false
+  },
+  "dayLengthMinutes": 60,
+  "paceSeconds": 10,
+  "askMood": true,
+  "thinking": "off",
+  "spendingLimitUsd": 2.8,
+  "interview": {
+    "atEnd": true,
+    "custom": []
+  },
+  "goal": null,
+  "parent": null,
+  "rulesVersion": 4
+}

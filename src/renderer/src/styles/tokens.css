@@ -1,0 +1,274 @@
+/*
+ * AIsland design tokens. The world: a tide table / tidal almanac (see DESIGN.md).
+ * Light is the almanac page by day; dark is the same table at night. The theme follows the OS.
+ */
+
+/*
+ * The almanac's book face (Task 8.3): Source Serif 4 (OFL; licence in assets/fonts/OFL.txt), its latin and latin-ext
+ * files shipped with the app and never fetched (the app works offline, and its CSP loads only its own files). One variable
+ * file per subset carries every weight and the optical sizes, so a 32px title and a 20px one each get their own cut.
+ * `block`: the file is on disk, so it is ready within the first frames; a title never redraws from another face.
+ */
+@font-face {
+  font-family: 'Source Serif 4';
+  font-style: normal;
+  font-weight: 200 900;
+  font-display: block;
+  src: url('../assets/fonts/source-serif-4-latin-opsz-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F,
+    U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Source Serif 4';
+  font-style: normal;
+  font-weight: 200 900;
+  font-display: block;
+  src: url('../assets/fonts/source-serif-4-latin-ext-opsz-normal.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF,
+    U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+:root {
+  color-scheme: light dark;
+
+  /*
+   * Type: two voices. The UI sans (the system's own) for every control, label, table, the feed and every number that ticks
+   * live; the book face for what the almanac prints: page, section and dialog titles, the wordmark and the headline
+   * figures, in lining figures (proportional where a figure stands alone, tabular where figures line up or change in
+   * place; app.css). A glyph outside its subsets falls to a system serif, never to the sans.
+   */
+  --font-ui: 'Segoe UI Variable Text', 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
+  --font-display: 'Source Serif 4', Cambria, Georgia, 'Times New Roman', serif;
+  /* Tool names in the Tools step (Task 7.9): code, so the system's own monospace. */
+  --font-mono: 'Cascadia Mono', 'Cascadia Code', Consolas, 'SF Mono', Menlo, monospace;
+  --text-xs: 0.75rem;     /* 12px: column heads, small print */
+  --text-sm: 0.8125rem;   /* 13px: secondary lines, help text */
+  --text-md: 0.9375rem;   /* 15px: body, controls */
+  --text-lg: 1.125rem;    /* 18px: section titles */
+  --text-xl: 1.375rem;    /* 22px: the live run's name, a section's lead figure */
+  --text-2xl: 1.75rem;    /* 28px: the island day numeral, the welcome's steps */
+  /*
+   * Heading roles (Task 8.3): each step 1.25 or more above the one under it, so a page title, a section title and the
+   * body can be told apart by size alone (body 15 -> section 20 is 1.33; section 20 -> page 32 is 1.6).
+   */
+  --text-section: 1.25rem; /* 20px: section, setting, dialog and estimate titles */
+  --text-page: 2rem;       /* 32px: page titles */
+  --leading-tight: 1.2;
+  --leading-body: 1.5;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+  /*
+   * The book face's one weight (Task 8.5, Taste): a title or a figure in it is carried by its size and tight tracking,
+   * never bold-and-big; 500 reads as a paper's title, where 600 read as a magazine's.
+   */
+  --weight-display: 500;
+  /* Prose keeps to about 55 to 65 characters a line (Task 8.5, Taste asks 62 at most); Segoe UI sets about 1.2 to the ch. */
+  --measure: 52ch;
+
+  /* Space: a 4px grid. */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+
+  /* Shape: crisp, almost square, like printed tables and voxel blocks. */
+  --radius-xs: 2px;       /* agent squares */
+  --radius-sm: 4px;       /* buttons, inputs, chips */
+  --radius-md: 6px;       /* banners */
+  --hairline: 1px;
+  --control-h: 36px;
+  --page-max: 1120px;
+  --shell-h: 56px;
+
+  /* Motion: state only, never decoration. */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --dur-press: 160ms;
+  --dur-state: 150ms;
+  --dur-enter: 180ms;
+
+  /* Agent inks: the same five colours as the voxel people (world/agentModel.ts). */
+  --agent-red: #e0473c;
+  --agent-blue: #3d7be0;
+  --agent-green: #3fae5a;
+  --agent-yellow: #f2c230;
+  --agent-purple: #9a5ad8;
+  --agent-orange: #e8833a;
+  --agent-pink: #e58fb4;
+  --agent-teal: #009084;   /* apart from both action teals (ΔE 23 light, 21 night), 3.6:1 light, 4.5:1 night (P15, review M2) */
+  --agent-brown: #8b5a3c;
+  --agent-grey: #5f6873;   /* darker than a dead body's ash grey, 0x8d8f94 (audit P15) */
+  /* The Looks editor's chosen-swatch mark (Task 8.0c): the same in both themes, as it sits on the swatch's own colour. */
+  --swatch-mark-on-dark: #ffffff;
+  --swatch-mark-on-pale: #0f2a33;
+
+  /* Day strip bands (the island day: night, dawn, day, dusk). */
+  --strip-night: #23414a;
+  --strip-dawn: #e9a98a;
+  --strip-day: #bfe2ec;
+  --strip-dusk: #e59a74;
+
+  /* Colour by day (light). Ratios checked for WCAG AA; see DESIGN.md. */
+  --ground: #f2f6f6;
+  --field: #ffffff;
+  --ink: #0f2a33;
+  --ink-muted: #4b636b;
+  --rule: #c9d8db;
+  --rule-strong: #6f888e;
+  --row-hover: #e8f0f0;
+  --shell: #0c4a52;
+  --shell-ink: #eef6f5;
+  --shell-ink-muted: #a8cccc;
+  --shell-hover: rgb(255 255 255 / 0.08);
+  --shell-mark: #7fd6d0;
+  --action: #0a6670;
+  --action-hover: #08545c;
+  --action-ink: #ffffff;
+  --focus: #0a6670;
+  --focus-on-shell: #ffffff;
+  /* The island's keyboard ring (Task 8.1, Ruling KH): two bands over the 3D picture, the inner one against the picture
+     (white on the day sea 5.93), the outer teal; the two apart 6.67. */
+  --island-ring-outer: #0a6670;
+  --island-ring-inner: #ffffff;
+  --ok-ink: #146c43;
+  --ok-tint: #dff1e7;
+  --warn-ink: #7a4f00;
+  --warn-tint: #fbefd5;
+  --warn-rule: #e3c27a;
+  --danger-ink: #b0281f;
+  --danger-tint: #fbe4e1;
+  --neutral-tint: #e3eced;
+  /* An off button (Task 8.3): the neutral tint with muted ink on it (5.31), never a faded colour. */
+  --off-fill: #e3eced;
+  --off-ink: #4b636b;
+  /*
+   * The floating layer (Task 8.3): what floats over the island or the page. One soft, offset shadow and a strong-rule edge
+   * (3.76 on the field), so it reads over a bright beach, a night sea or the page alike; the page itself stays flat.
+   */
+  --float-edge: #6f888e;
+  --shadow-float: 0 1px 2px rgb(15 42 51 / 0.08), 0 8px 20px -6px rgb(15 42 51 / 0.22);
+  --face-sick: #d6e6c3;              /* a sick face icon's square (Task 8.0d): ink on it 11.41, muted ink 4.84 */
+  --agent-edge: rgb(15 42 51 / 0.35);
+  --selection: #bfe2e2;
+  --pressed: #bfe2e2;      /* the followed agent's card: muted 4.61, teal 4.83 */
+  --isle-top: #4f9a6a;
+  --isle-base: #dcc28f;
+  --isle-sea: #6f888e;
+  --stage-sky: #d5eaf1;     /* the Looks editor's preview: the island's daylight over the page's ground (Task 8.3) */
+
+  /* Charts (report): activity categories and the mood scale. Validated against the field surface; see DESIGN.md. */
+  --cat-exploring: #2a78d6;
+  --cat-exploring-tint: #bcd3ef;   /* the ground of its stripes (U-I8: exploring is hatched, so it never reads as the blue agent) */
+  --cat-playing: #c8467f;
+  --cat-building: #d1541c;
+  --cat-writing: #6250d6;
+  --cat-talking: #0f8a63;
+  --cat-resting: #5f7f9a;
+  --cat-eating: #b07a00;
+  --cat-working: #008300;   /* 4.54 on the light ground (DESIGN.md Charts; audit P2-23: light and dark were swapped) */
+  --cat-fighting: #d23b3b;
+  --cat-idle: #aebec3;
+  --mood-pos: #2a78d6;
+  --mood-mid: #b8c6ca;
+  --mood-neg: #d23b3b;
+  --chart-cursor: #0f2a33;
+  /*
+   * The agent inks as 2px chart lines (Task 8.0b): the same hues, green and yellow stepped darker and purple a touch redder
+   * so every line reaches 3:1 on the page and no two read alike to full colour vision (dataviz validator; see DESIGN.md).
+   */
+  --agent-line-red: #e0473c;
+  --agent-line-blue: #3d7be0;
+  --agent-line-green: #2e8f48;
+  --agent-line-yellow: #b08400;
+  --agent-line-purple: #9c4fc8;
+  --agent-line-orange: #c9661c;
+  --agent-line-pink: #c9578a;
+  --agent-line-teal: #1f8a87;
+  --agent-line-brown: #8b5a3c;
+  --agent-line-grey: #6f7680;
+}
+
+/* Colour by night (dark): the OS asks for dark. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ground: #0b1a1f;
+    --field: #10242a;
+    --ink: #e2eeee;
+    --ink-muted: #9db6b9;
+    --rule: #22393f;
+    --rule-strong: #5b7a80;
+    --row-hover: #11262c;
+    --shell: #0d434a;
+    --shell-ink: #e6f3f2;
+    --shell-ink-muted: #a3cbcb;
+    --shell-hover: rgb(255 255 255 / 0.07);
+    --shell-mark: #7fd6d0;
+    --action: #5cc3c4;
+    --action-hover: #7dd3d3;
+    --action-ink: #062226;
+    --focus: #8fe0e0;
+    --focus-on-shell: #ffffff;
+    /*
+     * Ruling KU (Task 8.5): the inner band is white, as by day. The night teal (#8fe0e0) measured 2.88 against a brighter day
+     * sea (82,126,156) on a busy machine; white stands at 4.35 there, and 16.06 apart from the outer band (the field by night).
+     */
+    --island-ring-outer: #10242a;
+    --island-ring-inner: #ffffff;
+    --ok-ink: #7fd8a4;
+    --ok-tint: #12301f;
+    --warn-ink: #f2c46a;
+    --warn-tint: #33270c;
+    --warn-rule: #6a5320;
+    --danger-ink: #ff9a8f;
+    --danger-tint: #3a1714;
+    --neutral-tint: #182e34;
+    --off-fill: #182e34;             /* muted ink on it 6.64 */
+    --off-ink: #9db6b9;
+    --float-edge: #5b7a80;           /* 3.47 on the field: the edge carries a floating surface at night, where a shadow can't */
+    --shadow-float: 0 1px 2px rgb(0 0 0 / 0.45), 0 10px 24px -6px rgb(0 0 0 / 0.65);
+    --face-sick: #22371f;            /* ink on it 10.83, muted ink 6.01 */
+    --agent-edge: rgb(255 255 255 / 0.18);
+    --selection: #1f4e55;
+    --pressed: #18424a;    /* muted 5.13, teal 5.25 (the selection colour gave 4.31 / 4.41) */
+    --strip-night: #2a464f;
+    --strip-dawn: #9a6a58;
+    --strip-day: #4f8796;
+    --strip-dusk: #96644f;
+    --isle-top: #3f7f58;
+    --isle-base: #8a7350;
+    --isle-sea: #5b7a80;
+    --stage-sky: #183a43;
+
+    --cat-exploring: #3987e5;
+    --cat-exploring-tint: #1b3552;
+    --cat-playing: #e0679a;
+    --cat-building: #e8743b;
+    --cat-writing: #9085e9;
+    --cat-talking: #26b583;
+    --cat-resting: #8aa6bf;
+    --cat-eating: #d9a21b;
+    --cat-working: #2e9e2e;   /* 5.12 on the night ground */
+    --cat-fighting: #e66767;
+    --cat-idle: #3a5560;
+    --mood-pos: #3987e5;
+    --mood-mid: #4a6670;
+    --mood-neg: #e66767;
+    --chart-cursor: #e2eeee;
+    --agent-line-red: #e0473c;
+    --agent-line-blue: #3d7be0;
+    --agent-line-green: #3fae5a;
+    --agent-line-yellow: #bb8810;
+    --agent-line-purple: #a95ad0;
+    --agent-line-orange: #e8833a;
+    --agent-line-pink: #e58fb4;
+    --agent-line-teal: #009084;
+    --agent-line-brown: #b07a52;
+    --agent-line-grey: #9aa1ab;
+  }
+}

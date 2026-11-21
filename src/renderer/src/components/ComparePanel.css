@@ -1,0 +1,13 @@
+/* Compare (UI audit U-I10): A and B told apart by shape, not by shade alone. A's mark and bars are solid ink; B's are
+   hollow, an ink outline (its goal bar hatched too), in the key, beside each row, on every bar and in "What changed".
+   Its own file, so the shared stylesheet stays as it was. */
+.compare .run-mark--a,
+.compare .compare-rates__fill--a,
+.compare .compare-goal__fill--a { background: var(--ink); }
+.compare .run-mark--b { background: transparent; box-shadow: inset 0 0 0 1.5px var(--ink); }
+.compare .compare-rates__fill--b { background: transparent; box-shadow: inset 0 0 0 1px var(--ink); }
+.compare .compare-goal__fill--b {
+  background: repeating-linear-gradient(135deg, var(--ink) 0 1.5px, transparent 1.5px 5px);
+  box-shadow: inset 0 0 0 1px var(--ink);
+}
+.compare-diffs th .run-mark { margin-right: var(--space-1); }

@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Questions, ideas and run stories
+    url: https://github.com/trossini02/AIsland/discussions
+    about: Ask a question, share a run or talk about results in GitHub Discussions.
+  - name: Report a security problem
+    url: https://github.com/trossini02/AIsland/security/advisories/new
+    about: Please report security problems privately, not in a public issue.

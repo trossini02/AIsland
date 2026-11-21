@@ -1,0 +1,31 @@
+appId: com.trossini02.aisland
+productName: AIsland
+directories:
+  output: dist
+files:
+  - out/**
+  - resources/**
+  # The example run (U-C2) is installed as a real folder beside the archive (extraResources below), not inside it.
+  - "!resources/example-run/**"
+  - package.json
+  # The book face's licence (Task 8.3): the OFL asks every copy of the font to carry it; the font files are in out/.
+  - src/renderer/src/assets/fonts/OFL.txt
+asar: true
+extraResources:
+  - from: resources/example-run
+    to: example-run
+icon: resources/icon.png
+win:
+  target: nsis
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  artifactName: AIsland-Setup-${version}.exe
+# Written but not tested: there is no macOS or Linux machine.
+mac:
+  target: dmg
+  identity: null
+linux:
+  target: AppImage
+# Nothing is ever uploaded, and no update file (app-update.yml) is made from the git remote.
+publish: null

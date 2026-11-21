@@ -1,0 +1,98 @@
+/* The web viewer's own parts; everything else is the desktop app's styles (tokens.css, app.css). */
+
+/* What AIsland is (launch UX pass, U-I7): one sentence, the source and the download, before the run. */
+.viewer-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3) var(--space-5);
+  margin: 0 0 var(--space-5);
+  padding: var(--space-3) var(--space-4);
+  border: var(--hairline) solid var(--rule);
+  border-radius: var(--radius-sm);
+  background: var(--field);
+  color: var(--ink);
+  font-size: var(--text-sm);
+}
+.viewer-banner__text { flex: 1 1 32ch; max-width: 68ch; margin: 0; text-wrap: pretty; }
+.viewer-banner__text strong { font-weight: var(--weight-semibold); }
+.viewer-banner__links { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+
+.viewer__ext { display: inline-flex; align-items: center; text-decoration: none; }
+
+.viewer-agents { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); margin: 0 0 var(--space-3); padding: 0; list-style: none; }
+.viewer-agent { display: inline-flex; align-items: center; gap: var(--space-2); min-width: 0; font-size: var(--text-sm); }
+.viewer-agent__name { font-weight: var(--weight-semibold); }
+.viewer-agent__model { color: var(--ink-muted); overflow-wrap: anywhere; }
+
+/* Tall enough to watch, short enough that Play and the scrub bar show in the first screen (U-I7). */
+.viewer-stage { height: clamp(260px, calc(100dvh - 420px), 620px); }
+.viewer-controls { flex-wrap: wrap; }
+.viewer-speed__select { width: auto; min-width: 5.5em; }
+.viewer-time { min-width: 110px; }
+
+/*
+ * The report's desktop-only parts (its head's actions: watch the whole run, export to disk, back to the run list; run again,
+ * compare, and the export section) give way to the island page and .viewer-desktop. Its section links stay: they are built
+ * from the sections that show, so these have none.
+ */
+.viewer .report .report__head-actions,
+.viewer .report .experiments,
+.viewer .report section[aria-labelledby='export-title'] { display: none; }
+
+.viewer-desktop .export { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+.viewer a.btn { display: inline-flex; align-items: center; text-decoration: none; }
+
+/*
+ * Phones (launch UX pass, U-C3). The desktop app never gets this narrow (its window is at least 1100 px), so these rules are
+ * the viewer's own. Nothing pushes the page sideways: a wide table scrolls inside its own box, with its first column (the
+ * agent, the tool, the time) held at the left and kept on one line; a highlight's title takes the full width under its time
+ * and kind.
+ */
+@media (max-width: 640px) {
+  .page { padding: var(--space-4) var(--space-4) var(--space-6); }
+  .shell__inner { padding: 0 var(--space-4); }
+  .viewer .shell__link { padding: 0 var(--space-2); }
+  .viewer .viewer__download { display: none; }            /* the banner has Download; a phone can't install it anyway */
+  .viewer-island .page-head { flex-wrap: wrap; }
+  .viewer-stage { height: clamp(200px, 34dvh, 340px); }   /* Play in the first screen on a phone too (review M11) */
+  .viewer .page-title { font-size: var(--text-xl); }
+
+  .viewer .report table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+  .viewer .report th, .viewer .report td { min-width: 4.5em; }
+  /* Words break between words only (the app lets a long name break anywhere, which squeezed "Red" to a letter a line). */
+  .viewer .report :is(th, td), .viewer .report :is(th, td) * { overflow-wrap: break-word; word-break: normal; }
+  .viewer .report tr > :first-child {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    min-width: 7em;
+    background: var(--ground);
+  }
+  .viewer .report .summary { gap: var(--space-4) var(--space-5); }
+
+  /* A highlight: its time, kind and Replay on one line, its title and detail under them at the full width. */
+  .viewer .highlight {
+    grid-template-columns: auto 1fr auto;
+    grid-template-areas: 'time kind replay' 'body body body';
+    row-gap: var(--space-1);
+    align-items: center;
+  }
+  .viewer .highlight__time { grid-area: time; padding-top: 0; }
+  .viewer .highlight__kind { grid-area: kind; }
+  .viewer .highlight__body { grid-area: body; min-width: 0; }
+  .viewer .highlight__replay { grid-area: replay; }
+
+  .viewer .replay__controls { flex-wrap: wrap; row-gap: var(--space-2); }
+  .viewer .replay__scrub { flex-basis: 100%; order: 3; }
+  .viewer .glance__row { grid-template-columns: 76px minmax(0, 1fr); }
+  .viewer .glance__axis, .viewer .glance .legend { margin-left: calc(76px + var(--space-3)); }
+  .viewer .report-nav__list { gap: 0 var(--space-3); }
+}

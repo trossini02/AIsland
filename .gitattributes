@@ -1,0 +1,2 @@
+src/run/fixtures/** -text
+resources/example-run/** -text

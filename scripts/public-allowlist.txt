@@ -1,0 +1,57 @@
+# What goes into the public repository (AIsland-public), read by scripts/publish-public.mjs.
+#
+# One path per line. A path ending in "/" means that folder and everything in it; any other path is one file.
+# Only files tracked by git at HEAD are ever copied, so anything git-ignored (.env, out/, dist/, node_modules/,
+# test-results/ ...) can't get in. publish-public.mjs also has a hard-coded DENY list that wins over this file:
+# docs/superpowers/, .superpowers/, documents/, DESIGN.md, PRODUCT.md, INSPIRATIONS.md, CLAUDE.md, .impeccable/,
+# test-results/, out/, dist/, .env and .env.*. A path in this file that isn't tracked yet is simply skipped.
+#
+# Decided from `git ls-files` on 2026-11-19. Everything tracked that is NOT listed here stays private:
+#   CLAUDE.md, DESIGN.md, PRODUCT.md, INSPIRATIONS.md   (private notes, per the launch plan)
+#   .impeccable/                                         (design-tool state; private working notes, like DESIGN.md)
+#   documents/                                           (private per the launch plan; its user guide agent-tools.md
+#                                                         moved to docs/agent-tools.md on 2026-11-21, listed below)
+#   docs/superpowers/                                    (build state, plans, specs, rulings, launch drafts)
+#   docs/suggestions.md                                  (UNSURE: an internal "what to build next" menu that cites rulings
+#                                                         and private notes; kept private for now)
+#   docs/notes/                                          (UNSURE: an internal cost-estimate check from the build; private)
+
+# --- The app itself ---
+src/                      # all app code, its unit tests and the test fixtures the tests read
+viewer/                   # the web report viewer (live demo on GitHub Pages) and its packed demo run
+e2e/                      # Playwright end-to-end tests (they read only src/ builds and README.md)
+resources/                # the app icon electron-builder packs
+
+# --- Scripts: package.json, electron.vite.config.ts and the Vitest config all use files in here ---
+scripts/                  # sweep.mjs, smoke.ts (npm scripts), buildCommit.ts (imported by electron.vite.config.ts),
+                          # scripts/*.test.ts (in Vitest's include list), the dev tools they use, and the publish
+                          # + secret-check scripts (harmless, and check-public.mjs also runs in public CI)
+
+# --- Build, test and type-check config ---
+package.json
+package-lock.json         # npm ci needs it
+tsconfig.json
+tsconfig.node.json
+tsconfig.web.json
+electron.vite.config.ts
+electron-builder.yml
+vitest.config.ts
+playwright.config.ts
+.gitignore                # keeps .env, out/, dist/ and node_modules/ out of the public repo too
+.gitattributes            # keeps the test fixtures byte-exact (-text)
+.github/                  # CI, issue and PR templates, FUNDING.yml, labels.yml
+
+# --- Public docs ---
+README.md
+LICENSE
+CHANGELOG.md
+CITATION.cff              # how to cite the software (R-I14)
+CONTRIBUTING.md
+CODE_OF_CONDUCT.md
+SECURITY.md
+install.ps1               # the one-command Windows installer
+docs/data-codebook.md     # a test checks it equals the codebook the app writes (src/run/analysisExport.test.ts)
+docs/analysis-examples.md
+docs/methods.md           # what agents see, scheduling, how behaviour is counted, limits, experiment design (R-I14)
+docs/agent-tools.md       # the full tool list, linked from README.md
+docs/media/               # the demo GIF and screenshots, once they exist

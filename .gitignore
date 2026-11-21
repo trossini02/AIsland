@@ -1,0 +1,13 @@
+# Secrets: never commit
+.env
+.env.*
+
+node_modules/
+out/
+dist/
+test-results/
+playwright-report/
+.aisland-dev/
+
+# The web viewer build (npm run build:viewer)
+dist-viewer/

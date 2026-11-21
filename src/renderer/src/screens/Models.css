@@ -1,0 +1,20 @@
+/* The Models table at the smallest windows (UI audit U-I4): the notes under a model's name ("Mixed setups: ...", its
+   setup, its answer format) wrap within the Model column, and a table still wider than the page scrolls in its own
+   frame, the Model column kept in view, so the page itself never scrolls sideways. Its own file, so the shared
+   stylesheet stays as it was. */
+.models__scroll { max-width: 100%; overflow-x: auto; }
+.models__table th.models__model { max-width: 18em; }
+.models__model .run-label { display: inline-block; max-width: 100%; white-space: normal; }
+.models__scroll .models__table th.models__model,
+.models__scroll .models__table thead tr:first-child th:first-child { position: sticky; left: 0; z-index: 1; background: var(--ground); }
+/* The kept-in-view Model cell takes the row's tint when the row is hovered or open, as the other cells do (both opaque). */
+@media (hover: hover) and (pointer: fine) { .models__scroll .models__row:hover > th.models__model { background: var(--row-hover); } }
+.models__scroll .models__row.is-open > th.models__model { background: var(--row-hover); }
+
+/* The filters (UI audit U-I11): Island, Goal and Smarter agents in view, the rest folded under "More filters" on a row of
+   its own, laid out as the filters are; and "Showing x of y runs" right above the table. */
+.filters__more { flex-basis: 100%; }
+.filters__more-summary { width: fit-content; cursor: pointer; color: var(--action); font-size: var(--text-sm); font-weight: var(--weight-medium); }
+.filters__more-summary:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.filters__more-body { display: flex; flex-wrap: wrap; gap: var(--space-3) var(--space-5); margin-top: var(--space-3); }
+.models__shown { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1); margin: 0 0 var(--space-3); color: var(--ink-muted); font-size: var(--text-sm); }

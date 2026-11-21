@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use AIsland in your research, please cite it as below, and give the app version and commit that made your runs (runs.csv app_version and app_commit)."
+type: software
+title: "AIsland"
+abstract: "A desktop lab where 1 to 10 AI agents, each on a model you choose, live on a shared 3D voxel island with no task. Every run is recorded, reported, and exported for analysis with a codebook."
+authors:
+  - name: "trossini02"
+version: 0.1.0
+license: MIT
+date-released: 2026-11-21
+repository-code: "https://github.com/trossini02/AIsland"
+keywords:
+  - "multi-agent simulation"
+  - "large language models"
+  - "AI agents"
+  - "agent-based modelling"
+  - "LLM evaluation"

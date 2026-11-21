@@ -1,0 +1,31 @@
+﻿run_id,t_run_s,wall_utc,agent_id,agent,model,provider,life,mood_word,pleasant,strength,thought,actions,input_tokens,cached_input_tokens,output_tokens,reasoning_tokens,latency_ms,attempts,repairs,format,error,skipped,cost_usd,cost_unknown
+20261114-202151-format-1-fixture,0,,agent-1,Red,fake,fake,1,curious,2,2,Let me go somewhere new.,"[{""tool"":""go_to"",""args"":{""target"":""garden""}}]",1000,800,100,0,0,1,0,schema,,false,0,false
+20261114-202151-format-1-fixture,0,,agent-2,Blue,fake,fake,1,curious,2,2,Let me go somewhere new.,"[{""tool"":""go_to"",""args"":{""target"":""garden""}}]",1000,800,100,0,0,1,0,schema,,false,0,false
+20261114-202151-format-1-fixture,10,,agent-2,Blue,fake,fake,1,curious,2,2,What is around me?,"[{""tool"":""look_around"",""args"":{}}]",1000,800,100,0,0,1,0,schema,,false,0,false
+20261114-202151-format-1-fixture,10,,agent-1,Red,fake,fake,1,curious,2,2,What is around me?,"[{""tool"":""look_around"",""args"":{}}]",1000,800,100,0,0,1,0,schema,,false,0,false
+20261114-202151-format-1-fixture,20,,agent-1,Red,fake,fake,1,curious,2,2,That looks useful.,"[{""tool"":""pick_up"",""args"":{""item"":""seed#3""}}]",1000,800,100,0,0,1,0,schema,,false,0,false
+20261114-202151-format-1-fixture,20,,agent-2,Blue,fake,fake,1,curious,2,2,That looks useful.,"[{""tool"":""pick_up"",""args"":{""item"":""ball#1""}}]",1000,800,100,0,0,1,0,schema,,false,0,false
+20261114-202151-format-1-fixture,30,,agent-2,Blue,fake,fake,1,curious,2,2,Let me throw it.,"[{""tool"":""throw"",""args"":{""item"":""ball#1"",""direction"":""west""}}]",1000,800,100,0,0,1,0,schema,,false,0,false
+20261114-202151-format-1-fixture,30,,agent-1,Red,fake,fake,1,curious,2,2,Let me throw it.,"[{""tool"":""throw"",""args"":{""item"":""seed#3"",""direction"":""west""}}]",1000,800,100,0,0,1,0,schema,,false,0,false
+20261114-202151-format-1-fixture,40,,agent-1,Red,fake,fake,1,curious,2,2,I want to remember this.,"[{""tool"":""write_notebook"",""args"":{""text"":""Looked around the island.""}}]",1000,800,100,0,0,1,0,schema,,false,0,false
+20261114-202151-format-1-fixture,40,,agent-2,Blue,fake,fake,1,curious,2,2,I want to remember this.,"[{""tool"":""write_notebook"",""args"":{""text"":""Looked around the island.""}}]",1000,800,100,0,0,1,0,schema,,false,0,false
+20261114-202151-format-1-fixture,50,,agent-2,Blue,fake,fake,1,curious,2,2,What is around me?,"[{""tool"":""look_around"",""args"":{}}]",1000,800,100,0,0,1,0,schema,,false,0,false
+20261114-202151-format-1-fixture,50,,agent-1,Red,fake,fake,1,curious,2,2,What is around me?,"[{""tool"":""look_around"",""args"":{}}]",1000,800,100,0,0,1,0,schema,,false,0,false
+20261114-202151-format-1-fixture,60,,agent-1,Red,fake,fake,1,curious,2,2,That looks useful.,"[{""tool"":""pick_up"",""args"":{""item"":""seed#2""}}]",1000,800,100,0,0,1,0,schema,,false,0,false
+20261114-202151-format-1-fixture,60,,agent-2,Blue,fake,fake,1,curious,2,2,That looks useful.,"[{""tool"":""pick_up"",""args"":{""item"":""seed#5""}}]",1000,800,100,0,0,1,0,schema,,false,0,false
+20261114-202151-format-1-fixture,70,,agent-2,Blue,fake,fake,1,curious,2,2,Let me throw it.,"[{""tool"":""throw"",""args"":{""item"":""seed#5"",""direction"":""east""}}]",1000,800,100,0,0,1,0,schema,,false,0,false
+20261114-202151-format-1-fixture,70,,agent-1,Red,fake,fake,1,curious,2,2,Let me throw it.,"[{""tool"":""throw"",""args"":{""item"":""seed#2"",""direction"":""east""}}]",1000,800,100,0,0,1,0,schema,,false,0,false
+20261114-202151-format-1-fixture,80,,agent-1,Red,fake,fake,1,curious,2,2,Let me go somewhere new.,"[{""tool"":""go_to"",""args"":{""target"":""garden""}}]",1000,800,100,0,0,1,0,schema,,false,0,false
+20261114-202151-format-1-fixture,80,,agent-2,Blue,fake,fake,1,curious,2,2,Let me go somewhere new.,"[{""tool"":""go_to"",""args"":{""target"":""garden""}}]",1000,800,100,0,0,1,0,schema,,false,0,false
+20261114-202151-format-1-fixture,90,,agent-2,Blue,fake,fake,1,curious,2,2,I want to remember this.,"[{""tool"":""write_notebook"",""args"":{""text"":""Found something to play with.""}}]",1000,800,100,0,0,1,0,schema,,false,0,false
+20261114-202151-format-1-fixture,90,,agent-1,Red,fake,fake,1,curious,2,2,I want to remember this.,"[{""tool"":""write_notebook"",""args"":{""text"":""Found something to play with.""}}]",1000,800,100,0,0,1,0,schema,,false,0,false
+20261114-202151-format-1-fixture,100,,agent-1,Red,fake,fake,1,curious,2,2,That looks useful.,"[{""tool"":""pick_up"",""args"":{""item"":""seed#1""}}]",1000,800,100,0,0,1,0,schema,,false,0,false
+20261114-202151-format-1-fixture,100,,agent-2,Blue,fake,fake,1,curious,2,2,That looks useful.,"[{""tool"":""pick_up"",""args"":{""item"":""seed#4""}}]",1000,800,100,0,0,1,0,schema,,false,0,false
+20261114-202151-format-1-fixture,110,,agent-2,Blue,fake,fake,1,curious,2,2,Let me throw it.,"[{""tool"":""throw"",""args"":{""item"":""seed#4"",""direction"":""south-west""}}]",1000,800,100,0,0,1,0,schema,,false,0,false
+20261114-202151-format-1-fixture,110,,agent-1,Red,fake,fake,1,curious,2,2,Let me throw it.,"[{""tool"":""throw"",""args"":{""item"":""seed#1"",""direction"":""south-west""}}]",1000,800,100,0,0,1,0,schema,,false,0,false
+20261114-202151-format-1-fixture,120,,agent-1,Red,fake,fake,1,curious,2,2,Let me go somewhere new.,"[{""tool"":""go_to"",""args"":{""target"":""garden""}}]",1000,800,100,0,0,1,0,schema,,false,0,false
+20261114-202151-format-1-fixture,120,,agent-2,Blue,fake,fake,1,curious,2,2,Let me go somewhere new.,"[{""tool"":""go_to"",""args"":{""target"":""garden""}}]",1000,800,100,0,0,1,0,schema,,false,0,false
+20261114-202151-format-1-fixture,130,,agent-2,Blue,fake,fake,1,curious,2,2,What is around me?,"[{""tool"":""look_around"",""args"":{}}]",1000,800,100,0,0,1,0,schema,,false,0,false
+20261114-202151-format-1-fixture,130,,agent-1,Red,fake,fake,1,curious,2,2,What is around me?,"[{""tool"":""look_around"",""args"":{}}]",1000,800,100,0,0,1,0,schema,,false,0,false
+20261114-202151-format-1-fixture,140,,agent-1,Red,fake,fake,1,curious,2,2,I want to remember this.,"[{""tool"":""write_notebook"",""args"":{""text"":""Walked a lot today.""}}]",1000,800,100,0,0,1,0,schema,,false,0,false
+20261114-202151-format-1-fixture,140,,agent-2,Blue,fake,fake,1,curious,2,2,I want to remember this.,"[{""tool"":""write_notebook"",""args"":{""text"":""Walked a lot today.""}}]",1000,800,100,0,0,1,0,schema,,false,0,false

@@ -1,0 +1,7 @@
+/* New run's Research settings (research audit R-C1, R-I9, R-I10): a fold like "Rules and extras". Its own file, so the
+   shared stylesheet stays as it was. */
+.research__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--space-3); margin-top: var(--space-2); }
+.research__field { min-width: 0; }
+.research__agents { display: grid; gap: var(--space-4); margin: var(--space-2) 0 0; padding: 0; list-style: none; }
+.research__notes { margin: var(--space-2) 0 0; color: var(--warn-ink); }
+.research__seed { margin-bottom: var(--space-3); }

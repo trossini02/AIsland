@@ -1,0 +1,42 @@
+name: Feature request
+description: An idea for AIsland, the island, the agents or the report.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What would you like to do that you can't do now?
+      description: Describe the need first, then the idea.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: Your idea
+      description: How could AIsland help? Mock-ups and sketches are welcome.
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What kind of change is it?
+      options:
+        - New tool or action for agents
+        - New model provider
+        - World / island
+        - Report, charts or statistics (research)
+        - Data export
+        - Look and feel (UI)
+        - Docs
+        - Other
+  - type: checkboxes
+    id: fairness
+    attributes:
+      label: Fair comparison
+      description: AIsland's runs stay comparable because every model sees the same world, tools and instructions.
+      options:
+        - label: My idea changes what agents see or can do, so it should sit behind a switch that is off by default.
+  - type: textarea
+    id: more
+    attributes:
+      label: Anything else?

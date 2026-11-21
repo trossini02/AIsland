@@ -1,0 +1,61 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Typecheck and unit tests
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          # package.json has no "engines" field. CI uses Node 24, the version the app is developed on; every tool in the
+          # lockfile also runs on Node 22.12 or newer (vite, vitest and electron-vite need it), the minimum CONTRIBUTING names.
+          node-version: 24
+          cache: npm
+      - name: Install
+        run: npm ci
+      - name: Secret and personal-data check
+        run: node scripts/check-public.mjs .
+      - name: Typecheck
+        run: npm run typecheck
+      - name: Unit tests (Vitest)
+        # The test and hook timeouts (30 s and 60 s) are in vitest.config.ts, so a plain npm test runs as CI does.
+        run: npm test
+
+  e2e:
+    name: End-to-end tests (Playwright on Electron, not required)
+    runs-on: windows-latest
+    timeout-minutes: 60
+    continue-on-error: true      # the 3D window on a CI runner can be flaky; this job never blocks a pull request
+    needs: test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - name: Install
+        run: npm ci
+      - name: Build and run e2e
+        run: npm run e2e
+      - name: Upload Playwright results
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-results
+          path: test-results/
+          retention-days: 7

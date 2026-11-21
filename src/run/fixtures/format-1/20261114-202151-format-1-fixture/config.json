@@ -1,0 +1,120 @@
+{
+  "name": "Format 1 fixture",
+  "world": {
+    "startingPoint": "full",
+    "island": "full",
+    "seed": 7,
+    "places": {
+      "market": true,
+      "onsen": true,
+      "port": true
+    },
+    "abilities": {
+      "talk": true,
+      "buildCraft": true
+    },
+    "vitals": {
+      "hunger": true,
+      "thirst": true,
+      "sleep": true,
+      "health": true
+    },
+    "rules": {
+      "hurtSelf": false
+    },
+    "law": {
+      "enforcement": "laws_only",
+      "officer": null,
+      "illegal": {
+        "theft": true,
+        "violence": true,
+        "arson_vandalism": true,
+        "trespassing": true
+      }
+    },
+    "death": "respawn",
+    "events": {
+      "zombies": false,
+      "daily": {
+        "storm": true,
+        "crate": true,
+        "heatwave": true,
+        "fog": true,
+        "fish_run": true,
+        "shooting_stars": true
+      }
+    },
+    "money": true,
+    "toolsOff": [],
+    "prayers": false,
+    "relationships": false,
+    "smarter": {
+      "on": false,
+      "dayPlans": true,
+      "thinkBack": true,
+      "remember": true
+    },
+    "noticeLooks": false
+  },
+  "agents": [
+    {
+      "id": "agent-1",
+      "name": "Red",
+      "color": "red",
+      "provider": "fake",
+      "model": "fake",
+      "prompt": "",
+      "onReset": "keep_notebook",
+      "powers": [],
+      "sex": "none",
+      "appearance": {
+        "skin": 1,
+        "hair": "short",
+        "hairColour": 1,
+        "outfit": "shirt_trousers",
+        "outfitColour": 0,
+        "accessory": "none",
+        "height": "medium",
+        "build": "regular"
+      }
+    },
+    {
+      "id": "agent-2",
+      "name": "Blue",
+      "color": "blue",
+      "provider": "fake",
+      "model": "fake",
+      "prompt": "",
+      "onReset": "keep_notebook",
+      "powers": [],
+      "sex": "none",
+      "appearance": {
+        "skin": 4,
+        "hair": "curly",
+        "hairColour": 0,
+        "outfit": "overalls",
+        "outfitColour": 5,
+        "accessory": "cap",
+        "height": "taller",
+        "build": "broad"
+      }
+    }
+  ],
+  "lengthHours": 8,
+  "resetEveryHours": null,
+  "keepAcrossResets": {
+    "islandChanges": true,
+    "belongings": false
+  },
+  "dayLengthMinutes": 60,
+  "paceSeconds": 10,
+  "askMood": true,
+  "thinking": "off",
+  "spendingLimitUsd": null,
+  "interview": {
+    "atEnd": true,
+    "custom": []
+  },
+  "goal": null,
+  "parent": null
+}
