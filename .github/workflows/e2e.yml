@@ -1,0 +1,36 @@
+name: End-to-end tests (by hand)
+
+# The end-to-end tests drive the real Electron window with its 3D island. On a desktop with a graphics card they all
+# pass in about 30 minutes. GitHub's Windows runners have no graphics card, so the 3D window is very slow there: the
+# first run on a runner had 28 of 115 tests time out and was stopped at 60 minutes. So this workflow doesn't run on
+# every push or pull request. Start it by hand (Actions > End-to-end tests (by hand) > Run workflow) and read the
+# results as a rough check; run `npm run e2e` on your own machine for the real one.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  e2e:
+    name: End-to-end tests (Playwright on Electron)
+    runs-on: windows-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - name: Install
+        run: npm ci
+      - name: Build and run e2e
+        run: npm run e2e
+      - name: Upload Playwright results
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-results
+          path: test-results/
+          retention-days: 7

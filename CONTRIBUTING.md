@@ -42,8 +42,9 @@ the repository. Never commit a `.env` file or paste a key into an issue.
 | `npm run sweep` | The long world-generation sweep (about 10 minutes); only for changes to island generation |
 | `npm run check:public` | Looks for API keys and personal data in the folder |
 
-CI runs typecheck, the unit tests and the key check on every pull request (Windows, Node 24). The e2e job runs too but
-doesn't block a merge.
+CI runs typecheck, the unit tests and the key check on every pull request (Windows, Node 24). The e2e tests need a
+real graphics card for the 3D window, so run `npm run e2e` on your own machine. On GitHub they only run when someone
+starts the "End-to-end tests (by hand)" workflow, and there many of them time out.
 
 ## Where things live
 

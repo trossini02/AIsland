@@ -36,26 +36,4 @@ jobs:
         # The test and hook timeouts (30 s and 60 s) are in vitest.config.ts, so a plain npm test runs as CI does.
         run: npm test
 
-  e2e:
-    name: End-to-end tests (Playwright on Electron, not required)
-    runs-on: windows-latest
-    timeout-minutes: 60
-    continue-on-error: true      # the 3D window on a CI runner can be flaky; this job never blocks a pull request
-    needs: test
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 24
-          cache: npm
-      - name: Install
-        run: npm ci
-      - name: Build and run e2e
-        run: npm run e2e
-      - name: Upload Playwright results
-        if: failure()
-        uses: actions/upload-artifact@v4
-        with:
-          name: playwright-results
-          path: test-results/
-          retention-days: 7
+# The end-to-end tests are not run here: see e2e.yml, which runs them only when started by hand.
