@@ -21,10 +21,10 @@ const minGap = (bodies: { pos: { x: number; y: number } }[]) => {
 };
 
 describe('separateAgents', () => {
-  it('pulls two agents standing on one spot apart', () => {
+  it('pulls two agents standing on one spot apart, far enough that their heads and bodies do not overlap (2026-11-22 photo)', () => {
     const { w, bodies, nav } = crowd(2);
     separateAgents(w, nav);
-    expect(minGap(bodies)).toBeGreaterThanOrEqual(0.4);
+    expect(minGap(bodies)).toBeGreaterThanOrEqual(0.7);
   });
 
   it('spreads five agents standing on one spot, deterministically', () => {
@@ -37,7 +37,7 @@ describe('separateAgents', () => {
     expect(run()).toEqual(first);
     const { w, bodies, nav } = crowd(5);
     separateAgents(w, nav);
-    expect(minGap(bodies)).toBeGreaterThanOrEqual(0.4);
+    expect(minGap(bodies)).toBeGreaterThanOrEqual(0.7);
   });
 
   it('leaves agents that are already apart, dead, or in the air alone', () => {

@@ -3,7 +3,7 @@ import type { ModelInfo, PricePerM, Usage } from '../../shared/agentTypes';
 import type { ProviderId } from '../../shared/config';
 import { openaiReasoningEffort } from '../../shared/openaiModels';
 import { costOfUsage } from '../pricing';
-import { ProviderError, SamplingRefusals, billed, isAbort, safeSnippet, samplingOf, scrubbed, textOrNull, timeoutSignal, withCall, recorded } from './types';
+import { ProviderError, SamplingRefusals, THINKING_RAN_OUT, billed, isAbort, safeSnippet, samplingOf, scrubbed, textOrNull, timeoutSignal, withCall, recorded } from './types';
 import type { CompletionRequest, CompletionResult, Provider, ProviderCall } from './types';
 
 /** The part of the OpenAI SDK this provider uses, so tests can inject a stub. */
@@ -180,8 +180,8 @@ export class OpenAIProvider implements Provider {
     // Not retryable: asking again gets the same refusal.
     if (typeof msg?.refusal === 'string' && msg.refusal !== '' && !content) throw billed(new ProviderError('bad_request', 'OpenAI declined to answer this request.'), usage, costUsd);
     if ((typeof content !== 'string' || content === '') && res?.choices?.[0]?.finish_reason === 'length') {
-      // Thinking tokens count inside the allowance; asking again would run out the same way.
-      throw billed(new ProviderError('bad_request', 'The model used up its output allowance while thinking, so it gave no answer.'), usage, costUsd);
+      // Thinking tokens count inside the allowance; asking again with the same allowance would run out the same way.
+      throw billed(new ProviderError('bad_request', THINKING_RAN_OUT), usage, costUsd);
     }
     if (typeof content !== 'string' || content === '') throw billed(new ProviderError('server', 'OpenAI sent an empty reply.'), usage, costUsd);
     return { text: content, usage, costUsd, latencyMs };

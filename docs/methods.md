@@ -88,8 +88,8 @@ settings; runs.csv `format_trial`), a model goes without the schema only on a re
 
 - Each try may take `CALL_TIMEOUT_MS` = 180,000 ms. Rate limits, network and server errors and an Ollama server that
   can't be reached are retried up to 3 times, after 2, 8 and 20 s (`RETRY_DELAYS_MS`) or the wait the provider asks for.
-  A timeout, or a request the provider refuses (a model that isn't installed or doesn't exist, and a reply that spent
-  its whole allowance thinking, among them), is not retried.
+  A timeout, or a request the provider refuses (a model that isn't installed or doesn't exist, among them), is not
+  retried. A reply that spent its whole allowance thinking is asked for once more with twice the allowance.
 - An empty reply is handled by provider: Anthropic and OpenAI count it as a server error and retry it
   (`anthropic.ts`, `openai.ts`); OpenRouter and Ollama send it back to be repaired (Ollama as a reply cut short; it has
   no check for a reply that spent its allowance thinking). So `skipped` and `repairs` mean slightly different things

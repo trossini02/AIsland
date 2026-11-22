@@ -709,7 +709,9 @@ export function buildAt(ctx: ToolContext, kind: ItemKind, at: string, heightArg:
   const cell = siteOf(world, col, height, agent.pos.h);
   if (cell === null) return height !== null && height < 0 ? FILLED : TOO_HIGH;
   const no = buildRefusal(ctx, cell);
-  if (no) return no;
+  // A height given in the wrong place says where the top is (2026-11-22 run: about 100 such refusals, mostly mistaken heights).
+  const top = height !== null && (no === NO_SUPPORT || no === FILLED) ? siteOf(world, col, null, agent.pos.h) : null;
+  if (no) return top === null ? no : { ok: false, message: `${no.message} Without a height it goes on top there, ${Number((centreOf(world, top).h - CELL / 2).toFixed(2))} m up.` };
   const spot = `${col.x},${col.y}`;
   if (dist2(agent.pos, col) > BUILD_REACH + EPS) {
     const then = { tool: 'build', args: { material: kind, at: spot, ...(height === null ? {} : { height }) } };

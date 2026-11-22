@@ -151,10 +151,11 @@ export function promptHashes(setups: RunConfig[]): [string, string][][] {
 // Task PV (R-OF6; the owner: agents see the paths): observations from rules 4 show the paths in sight (the mountain trail's line in place of its place's), a building's door side, the height above 2 m and "on the mountain trail", and people no longer push a place or path out of YOU SEE; the Demo explorer walks to the farthest place it sees, so it picks other places and the run has 229 turns (was 217); with the run's rules not passed to the observation every pin is the parent's (checked against be704f8); system prompts and schemas unchanged; intended text only.
 // Final fix round FX1 (R-OF6; whole-branch review tools I1, M1): PEOPLE says 'Heard/talked N times' and 'Last heard (…)' for what it kept (talk the viewer overheard counts, as before: only the words changed), and a home's place is named without 'the' ('near home 2', 'last seen at home 1', 'You arrived at home 1.'); `sent` moves with those and the prompt's law and tool words; the same 217 turns, decisions unchanged; re-pinned by command on a clean copy; intended text only.
 // Merge M4 (R-OF6; lane A's final fix round FX1 into Task PV): observations and `sent` carry both changes' words (FX1's PEOPLE wording and 'near home 2', PV's paths, door sides and height from rules 4); the same 229 turns as Task PV; re-pinned by command on the merged code; with the run's rules not passed to the observation every pin is lane A's (590565f); intended text only.
+// Wider gap (2026-11-22 run, the owner's photo): standing agents keep 0.7 m apart, not 0.4, so the Demo explorers stand a little farther from each other and what they see moves; the same 229 turns; with the gap put back at 0.4 it is the parent's pin (checked on 11c61b3); re-pinned by command (task-TR-scripts newpins.ts).
 export const BASELINE_RUN = {
   decisions: 229,
-  observations: '7c7a4de30102ab4ff73b12d7f9fdcbf48c01c47356fdbdccd3f89ff8b49c72c4',
-  sent: '20ecd1aa2a994bd34d8cbd74682407b01f412ed330a4fbe937bc8d39cc4ced75',
+  observations: '962a0d4091684ac6169a068a3541785e95ffbe2ce07660e5c24e0e15fff024f6',
+  sent: '3d46a4dfac7a46ab06939ff86410da73f5fd2f144a7f115df104a71c539fa2c1',
 };
 
 /** Smarter agents on, every part ticked (a world change for the pins below). */
@@ -264,10 +265,11 @@ export const SMARTER_ON_PROMPTS: [string, string][][] = [
 // Task PV fix (Ruling LI: recall unchanged): Smarter agents' recall is scored on the observation without Task PV's words, as PEOPLE and UPCOMING are left out, so the memories recalled near a path are the ones recalled before; the same 229 turns; with the run's rules not passed every pin is the parent's (be704f8); intended text only.
 // Final fix round FX1 (R-OF6; whole-branch review tools I1, M1): PEOPLE says 'Heard/talked N times' and 'Last heard (…)' for what it kept (talk the viewer overheard counts, as before: only the words changed), and a home's place is named without 'the' ('near home 2', 'last seen at home 1', 'You arrived at home 1.'); `sent` moves with those and the prompt's law and tool words; the same 217 turns, decisions unchanged; re-pinned by command on a clean copy; intended text only.
 // Merge M4 (R-OF6; lane A's final fix round FX1 into Task PV): observations and `sent` carry both changes' words (FX1's PEOPLE wording and 'near home 2', PV's paths, door sides and height from rules 4); the same 229 turns as Task PV; re-pinned by command on the merged code; with the run's rules not passed to the observation every pin is lane A's (590565f); intended text only.
+// Wider gap (2026-11-22 run, the owner's photo): standing agents keep 0.7 m apart, not 0.4, so the Demo explorers stand a little farther from each other and what they see moves; the same 229 turns; with the gap put back at 0.4 it is the parent's pin (checked on 11c61b3); re-pinned by command (task-TR-scripts newpins.ts).
 export const SMARTER_ON_RUN = {
   decisions: 229,
-  observations: '9e99c880699d52f28e7f34c0fbbf8a1b0f5ea9e6143949d6ae0b8586c0b76a93',
-  sent: '62540cb6cfb1aab44a7cbef2c9a31135803e7c36a990819276df36eb35de28f7',
+  observations: 'cd2480335d6f1fdaa82e07dd2e0b893dabc07b95f144d67f87b13b19221589cd',
+  sent: '37c187dad547cd1c134e60b4f857fe0f07f7e615ce50857b3d47e5ed351a1576',
 };
 
 /** The shared goal the goal pins use: everyone survives (Task 8.0i). */
@@ -393,9 +395,10 @@ export const GOAL_PROMPTS: { smarterOff: [string, string][][]; smarterOn: [strin
 // Task PV fix (Ruling LI: recall unchanged): smarterOn: Smarter agents' recall is scored on the observation without Task PV's words, as PEOPLE and UPCOMING are left out, so the memories recalled near a path are the ones recalled before; the same 229 turns; with the run's rules not passed every pin is the parent's (be704f8); intended text only.
 // Final fix round FX1 (R-OF6; whole-branch review tools I1, M1): PEOPLE says 'Heard/talked N times' and 'Last heard (…)' for what it kept (talk the viewer overheard counts, as before: only the words changed), and a home's place is named without 'the' ('near home 2', 'last seen at home 1', 'You arrived at home 1.'); `sent` moves with those and the prompt's law and tool words; the same 217 turns, decisions unchanged; re-pinned by command on a clean copy; intended text only.
 // Merge M4 (R-OF6; lane A's final fix round FX1 into Task PV): observations and `sent` carry both changes' words (FX1's PEOPLE wording and 'near home 2', PV's paths, door sides and height from rules 4); the same 229 turns as Task PV; re-pinned by command on the merged code; with the run's rules not passed to the observation every pin is lane A's (590565f); intended text only.
+// Wider gap (2026-11-22 run, the owner's photo): standing agents keep 0.7 m apart, not 0.4, so the Demo explorers stand a little farther from each other and what they see moves; the same 229 turns; with the gap put back at 0.4 it is the parent's pin (checked on 11c61b3); re-pinned by command (task-TR-scripts newpins.ts).
 export const GOAL_RUN = {
-  smarterOff: { decisions: 229, observations: '7c7a4de30102ab4ff73b12d7f9fdcbf48c01c47356fdbdccd3f89ff8b49c72c4', sent: 'adf35c01ca1f51a240e95c4db164ee65cdd826475379bb9f3ee0245e81251848' },
-  smarterOn: { decisions: 229, observations: '9e99c880699d52f28e7f34c0fbbf8a1b0f5ea9e6143949d6ae0b8586c0b76a93', sent: '5b30e627bc8b34bc33abe4bd40119b7fb5ef5212413a5000fc83f1bc2178eb28' },
+  smarterOff: { decisions: 229, observations: '962a0d4091684ac6169a068a3541785e95ffbe2ce07660e5c24e0e15fff024f6', sent: '1493b78110c06998ffaeb30765334e10972bb6fda27616f4ced3c853213821da' },
+  smarterOn: { decisions: 229, observations: 'cd2480335d6f1fdaa82e07dd2e0b893dabc07b95f144d67f87b13b19221589cd', sent: '529b8d47a612e98b4255d513c2b3232184c76b424d536b5ea8b9670aa7459dac' },
 };
 
 /**

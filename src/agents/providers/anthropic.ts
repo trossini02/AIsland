@@ -4,7 +4,7 @@ import type { ProviderId } from '../../shared/config';
 import { thinkingCannotBeOff } from '../../shared/anthropicModels';
 import { anthropicPrice } from './anthropic-prices';
 import { anthropicSchema } from './anthropicSchema';
-import { FORMAT_TRIAL_MS, ProviderError, SCHEMA_TOO_COMPLEX, billed, isAbort, safeSnippet, samplingOf, scrubbed, textOrNull, timeoutSignal, withCall, recorded } from './types';
+import { FORMAT_TRIAL_MS, ProviderError, SCHEMA_TOO_COMPLEX, THINKING_RAN_OUT, billed, isAbort, safeSnippet, samplingOf, scrubbed, textOrNull, timeoutSignal, withCall, recorded } from './types';
 import type { CompletionRequest, CompletionResult, Provider, ProviderCall } from './types';
 
 /** The part of the Anthropic SDK this provider uses, so tests can inject a stub. */
@@ -230,7 +230,7 @@ export class AnthropicProvider implements Provider {
     const blocks: any[] = Array.isArray(msg?.content) ? msg.content : [];
     const text = blocks.filter((b) => b?.type === 'text' && typeof b.text === 'string').map((b) => b.text).join('');
     if (text === '' && msg?.stop_reason === 'max_tokens') {
-      throw billed(new ProviderError('bad_request', 'The model used up its output allowance while thinking, so it gave no answer.'), usage, costUsd);
+      throw billed(new ProviderError('bad_request', THINKING_RAN_OUT), usage, costUsd);
     }
     if (text === '') throw billed(new ProviderError('server', 'Anthropic sent an empty reply.'), usage, costUsd);
     return { text, usage, costUsd, latencyMs };

@@ -5,6 +5,14 @@ and the version numbers follow [Semantic Versioning](https://semver.org/spec/v2.
 
 ## [Unreleased]
 
+### Fixed
+
+- Trade offers understand amounts like "4 planks".
+- Agents can name a build the way they see it ("your build", "Roxy's build") when they build on it, look at it or point at it.
+- A reply with no answer because the model spent its whole allowance thinking is asked for once more, with twice the allowance, instead of losing the turn.
+- Agents standing together keep 0.7 m apart instead of 0.4 m, so they are no longer drawn inside each other.
+- When an agent builds at a height where a block can't go, it is told the height the block would go at without one.
+
 ## [0.1.0] - 2026-11-21
 
 The first public release: a Windows desktop lab where one to ten AI agents live on a 3D island made of blocks, and a

@@ -6,7 +6,7 @@ import { END_OF_DAY_OUTPUT_TOKENS } from './endOfDay';
 
 export { decisionTokens };
 import { REPAIR_MESSAGE, REPAIR_TOO_LONG } from './prompt';
-import { OUTPUT_TOKENS, ProviderError, isAbort, maskSecrets, samplingOf, timeoutSignal } from './providers/types';
+import { OUTPUT_TOKENS, ProviderError, THINKING_RAN_OUT, isAbort, maskSecrets, samplingOf, timeoutSignal } from './providers/types';
 import type { ChatMessage, CompletionResult, Provider, ProviderCall } from './providers/types';
 import type { CallRecord } from '../shared/calls';
 import { effectiveThinking } from '../shared/thinking';
@@ -191,7 +191,9 @@ export async function askWithRepair<T>(o: AskSetup, first: ChatMessage[], parse:
   let messages = first;
   for (let repair = 0; repair < 2; repair++) {
     if (repair > 0) rec.repairs++;                     // the reply goes back with REPAIR_MESSAGE
-    const out = await callWithRetry(o, messages, rec, repair);
+    let out = await callWithRetry(o, messages, rec, repair);
+    // Thinking used up the whole allowance, so no answer came (92 turns lost in the 2026-11-22 run): once more, twice the room.
+    if ('error' in out && out.error.message === THINKING_RAN_OUT) out = await callWithRetry({ ...o, maxOutputTokens: 2 * o.maxOutputTokens }, messages, rec, repair);
     if ('error' in out) {
       if (out.error.kind === 'auth' || out.error.kind === 'credits') rec.fatal = out.error;
       else rec.skipped = true;

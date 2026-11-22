@@ -59,6 +59,9 @@ export type ProviderErrorKind =
 
 const RETRYABLE: ProviderErrorKind[] = ['rate_limit', 'network', 'server', 'unavailable'];
 
+/** A reply with no answer because thinking used up the whole allowance: asked once more with twice the room (mind.ts). */
+export const THINKING_RAN_OUT = 'The model used up its output allowance while thinking, so it gave no answer.';
+
 export class ProviderError extends Error {
   readonly kind: ProviderErrorKind;
   readonly retryAfterMs?: number;

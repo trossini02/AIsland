@@ -2,7 +2,7 @@ import type { ModelInfo, PricePerM, Usage } from '../../shared/agentTypes';
 import type { ProviderId } from '../../shared/config';
 import { cannotSwitchThinkingOff } from '../../shared/thinking';
 import { anthropicSchema } from './anthropicSchema';
-import { FORMAT_TRIAL_MS, ProviderError, SCHEMA_TOO_COMPLEX, SamplingRefusals, billed, isAbort, parsedOrText, safeSnippet, samplingOf, scrubbed, textOrNull, timeoutSignal, withCall, recorded } from './types';
+import { FORMAT_TRIAL_MS, ProviderError, SCHEMA_TOO_COMPLEX, SamplingRefusals, THINKING_RAN_OUT, billed, isAbort, parsedOrText, safeSnippet, samplingOf, scrubbed, textOrNull, timeoutSignal, withCall, recorded } from './types';
 import type { AnswerFormat, CompletionRequest, CompletionResult, FetchFn, Provider, ProviderCall } from './types';
 
 const DEFAULT_BASE = 'https://openrouter.ai/api/v1';
@@ -232,7 +232,7 @@ export class OpenRouterProvider implements Provider {
     const costUsd = typeof u.cost === 'number' ? u.cost : null;
     const content = j?.choices?.[0]?.message?.content;
     if ((typeof content !== 'string' || content === '') && j?.choices?.[0]?.finish_reason === 'length') {
-      throw billed(new ProviderError('bad_request', 'The model used up its output allowance while thinking, so it gave no answer.'), usage, costUsd);
+      throw billed(new ProviderError('bad_request', THINKING_RAN_OUT), usage, costUsd);
     }
     return { text: typeof content === 'string' ? content : '', usage, costUsd, latencyMs };
   }

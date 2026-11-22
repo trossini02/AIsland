@@ -4,8 +4,8 @@ import { surfaceBelow } from './movement';
 import { NavGrid } from './nav';
 import type { World } from './world';
 
-/** Metres: no two standing agents end a step closer than this. */
-export const MIN_GAP = 0.4;
+/** Metres: no two standing agents end a step closer than this; 0.4 let their drawn heads and bodies overlap (2026-11-22). */
+export const MIN_GAP = 0.7;
 const SLACK = 0.002;                                   // a little extra so rounding never leaves a pair at 0.3999
 const PASSES = 60;
 const SAME_FLOOR = 1.0;                                // agents this far apart in height (a floor up) don't crowd each other
@@ -20,6 +20,8 @@ const TURNS = [0, Math.PI / 4, -Math.PI / 4, Math.PI / 2, -Math.PI / 2];
 const passing = new WeakSet<AgentBody>();
 /** Asleep in a bed (Task 2.5): such a body is not pushed. */
 const inBed = (a: AgentBody): boolean => !!a.sleep?.bed;
+/** Not pushed: asleep in a bed, or lying knocked down (as actionQueue's isStunned; with 0.7 m an attacker would shove it). */
+const stays = (w: World, a: AgentBody): boolean => inBed(a) || (typeof a.stunnedUntil === 'number' && w.t < a.stunnedUntil);
 
 /** Lets the agent's walk go through whoever is in its way (true), or ends that (false). */
 export function letPass(a: AgentBody, on: boolean): void {
@@ -44,12 +46,12 @@ export function separateAgents(w: World, nav?: NavGrid): void {
         const [a, b] = [standing[i], standing[j]];
         if (Math.abs(a.pos.h - b.pos.h) >= SAME_FLOOR) continue;
         const d = dist2(a.pos, b.pos);
-        if (d >= MIN_GAP || (inBed(a) && inBed(b))) continue;
+        if (d >= MIN_GAP || (stays(w, a) && stays(w, b))) continue;
         grid ??= new NavGrid(w);
         const angle = d > 1e-6 ? Math.atan2(b.pos.y - a.pos.y, b.pos.x - a.pos.x) : (j + 1) * GOLDEN;
         const half = (MIN_GAP + SLACK - d) / 2;
-        let gotA = inBed(a) ? 0 : push(w, grid, a, angle + Math.PI, half);
-        let gotB = inBed(b) ? 0 : push(w, grid, b, angle, half);
+        let gotA = stays(w, a) ? 0 : push(w, grid, a, angle + Math.PI, half);
+        let gotB = stays(w, b) ? 0 : push(w, grid, b, angle, half);
         if (gotA === 0 && gotB > 0) gotB += push(w, grid, b, angle, half);      // the other one is stuck: take its share
         else if (gotB === 0 && gotA > 0) gotA += push(w, grid, a, angle + Math.PI, half);
         if (gotA + gotB > 0) moved = true;

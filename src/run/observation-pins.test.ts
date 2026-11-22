@@ -40,9 +40,10 @@ import { RunStore } from './store';
 // Task PV (R-OF6; the owner: agents see the paths): YOU SEE shows the paths in sight (the trail's line in place of its place's) and each building's door side, YOU the height above 2 m, and people no longer push a place or path out of YOU SEE; the same 366 turns; with the run's rules not passed to the observation the pin is the parent's (checked against be704f8); intended text only.
 // Final fix round FX1 (R-OF6; whole-branch review tools I1, M1): PEOPLE says 'Heard/talked N times' and 'Last heard (…)', and a home's place is named without 'the' ('near home 2'); the same 366 turns; re-pinned by command on a clean copy; intended text only.
 // Merge M4 (R-OF6; lane A's final fix round FX1 into Task PV): observations carry both changes' words (FX1's PEOPLE wording and 'near home 2', PV's paths, door sides and height); the same 366 turns; re-pinned by command on the merged code; with the run's rules not passed to the observation it is lane A's pin (590565f); intended text only.
+// Wider gap (2026-11-22 run, the owner's photo): standing agents keep 0.7 m apart, not 0.4, so the Demo explorers stand a little farther from each other and what they see moves; the same 366 turns; with the gap put back at 0.4 it is the parent's pin (checked on 11c61b3); re-pinned by command (task-TR-scripts newpins.ts).
 const BIG_RUN = {
   decisions: 366,
-  observations: 'a472a17050a774ea4c718a282c98aa6535da0019470a8255f94c762a20c639f5',
+  observations: '320e2e32969550fb2dce8eb4d9017a5d7297b879170bb8f0c025a70c3362b3f0',
 };
 
 let root: string;

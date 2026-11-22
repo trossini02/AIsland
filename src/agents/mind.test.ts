@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { AgentMind, CALL_TIMEOUT_MS, RETRY_DELAYS_MS, WINDOW, nextMessages } from './mind';
 import { FakeProvider } from './providers/fake';
-import { OUTPUT_TOKENS, ProviderError, type ChatMessage, type CompletionRequest, type CompletionResult, type Provider } from './providers/types';
+import { OUTPUT_TOKENS, ProviderError, THINKING_RAN_OUT, type ChatMessage, type CompletionRequest, type CompletionResult, type Provider } from './providers/types';
 import { END_OF_DAY_OUTPUT_TOKENS } from './endOfDay';
 import { REPAIR_MESSAGE, REPAIR_TOO_LONG } from './prompt';
 import { defaultAppearance } from '../shared/appearance';
@@ -131,6 +131,20 @@ describe('AgentMind', () => {
       expect(p.calls).toHaveLength(1);
       expect(delays).toEqual([]);
     }
+  });
+
+  it('asks once more with twice the room when thinking used up the whole allowance (2026-11-22 run)', async () => {
+    const ranOut = () => new ProviderError('bad_request', THINKING_RAN_OUT);
+    const p = new FakeProvider({ failWith: [ranOut()], script: [WAIT] });
+    const { mind, delays } = make(p);
+    const r = await mind.decide('obs');
+    expect(r.skipped).toBe(false);
+    expect(p.calls.map((c) => c.maxOutputTokens)).toEqual([OUTPUT_TOKENS.off, 2 * OUTPUT_TOKENS.off]);
+    expect(delays).toEqual([]);
+    const q = new FakeProvider({ failWith: [ranOut(), ranOut()] });
+    const again = await make(q).mind.decide('obs');
+    expect(again.skipped).toBe(true);
+    expect(q.calls).toHaveLength(2);
   });
 
   it('counts idle decisions and resets on a real action', async () => {

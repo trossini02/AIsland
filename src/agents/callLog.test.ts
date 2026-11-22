@@ -118,12 +118,12 @@ describe('a paid call that ends in an error (review I2)', () => {
 describe('what a paid call that ends in an error costs the run (review I2)', () => {
   const ranOut = (costUsd: number | null) => Object.assign(new ProviderError('bad_request', 'The model used up its output allowance while thinking, so it gave no answer.'), { usage: { ...usage, outputTokens: 600 }, costUsd });
   it('counts in the decision\'s cost and tokens, so the spending limit sees it', async () => {
-    const rec = await mind(scripted([ranOut(0.01)])).decide('obs');
-    expect(rec).toMatchObject({ ok: false, skipped: true, costUsd: 0.01, costUnknown: false, usage: { ...usage, outputTokens: 600 } });
+    const rec = await mind(scripted([ranOut(0.01), ranOut(0.01)])).decide('obs');      // asked once more with twice the room
+    expect(rec).toMatchObject({ ok: false, skipped: true, costUsd: 0.02, costUnknown: false, usage: { outputTokens: 1200 } });
   });
   it('with no known price, makes the cost unknown, never $0', async () => {
-    const rec = await mind(scripted([ranOut(null)])).decide('obs');
-    expect(rec).toMatchObject({ costUsd: 0, costUnknown: true, usage: { outputTokens: 600 } });
+    const rec = await mind(scripted([ranOut(null), ranOut(null)])).decide('obs');
+    expect(rec).toMatchObject({ costUsd: 0, costUnknown: true, usage: { outputTokens: 1200 } });
   });
   it('an error with no reply costs nothing', async () => {
     const rec = await mind(scripted([new ProviderError('bad_request', 'Refused.')])).decide('obs');

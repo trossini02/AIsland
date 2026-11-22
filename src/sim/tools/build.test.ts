@@ -27,6 +27,8 @@ import { makeRig, stepUntilIdle, type Rig } from './testkit';
 
 const TRACK = "The running track can't be changed.";
 const NO_SUPPORT = 'Blocks need something solid below or beside them.';
+/** What a refused height adds (2026-11-22 run: agents gave heights above their feet or a build's own height). */
+const ON_TOP = ' Without a height it goes on top there, 1 m up.';
 const clone = <T>(v: T): T => JSON.parse(JSON.stringify(v)) as T;
 const policeWorld = (): WorldConfig => ({ ...fullWorld(1), law: { enforcement: 'police', officer: 'agent-2', illegal: { ...ALL_ILLEGAL } } });
 
@@ -136,8 +138,8 @@ describe('build (Task 6.3)', () => {
     const w = flat();
     const rig = makeRig(w);
     hold(rig.ctx, 'plank');
-    expect(call(rig.ctx, 'build', { material: 'plank', at: '1.1,0.1', height: 5 })).toEqual({ ok: false, message: NO_SUPPORT });
-    expect(call(rig.ctx, 'build', { material: 'plank', at: '1.1,0.1,5' })).toEqual({ ok: false, message: NO_SUPPORT });
+    expect(call(rig.ctx, 'build', { material: 'plank', at: '1.1,0.1', height: 5 })).toEqual({ ok: false, message: NO_SUPPORT + ON_TOP });
+    expect(call(rig.ctx, 'build', { material: 'plank', at: '1.1,0.1,5' })).toEqual({ ok: false, message: NO_SUPPORT + ON_TOP });
     const [i, j, k] = w.grid.cellOf(1.1, 0.1, 2.5);
     w.grid.set(i + 1, j, k, B.Stone);                                           // a stone east of it, 2.5 m up
     expect(build(rig, { material: 'plank', at: '1.1,0.1', height: 2.5 }).at(-1)).toBe('build: You placed a planks block at (1.13, 0.13), 2.5 m up.');
@@ -180,7 +182,7 @@ describe('build (Task 6.3)', () => {
     const f = makeRig(flat());
     hold(f.ctx, 'plank');
     expect(call(f.ctx, 'build', { material: 'plank', at: '1.1,0.1', height: 20 })).toEqual({ ok: false, message: 'Nothing can be built above 20 m.' });
-    expect(call(f.ctx, 'build', { material: 'plank', at: '1.1,0.1', height: 0.5 })).toEqual({ ok: false, message: "There's already a block there." });
+    expect(call(f.ctx, 'build', { material: 'plank', at: '1.1,0.1', height: 0.5 })).toEqual({ ok: false, message: "There's already a block there." + ON_TOP });
   });
 
   it('a cell someone stands in, or something lies in, is refused, when asked and when the time is up', () => {
@@ -191,7 +193,7 @@ describe('build (Task 6.3)', () => {
     const blue = withAgent(w, 'Blue');
     blue.pos = { x: 1.15, y: 0.1, h: 1 };
     expect(call(rig.ctx, 'build', { material: 'plank', at: '1.1,0.1' })).toEqual({ ok: false, message: 'Blue is standing there.' });
-    expect(call(rig.ctx, 'build', { material: 'plank', at: '1.1,0.1', height: 2.5 })).toEqual({ ok: false, message: NO_SUPPORT });
+    expect(call(rig.ctx, 'build', { material: 'plank', at: '1.1,0.1', height: 2.5 })).toEqual({ ok: false, message: NO_SUPPORT + ON_TOP });
     w.grid.set(...w.grid.cellOf(1.35, 0.1, 2.5), B.Stone);
     expect(call(rig.ctx, 'build', { material: 'plank', at: '1.1,0.1', height: 2.5 })).toEqual({ ok: false, message: 'Blue is standing there.' });   // at head height
     expect(call(rig.ctx, 'build', { material: 'plank', at: `${red.pos.x},${red.pos.y}` })).toEqual({ ok: false, message: 'You are standing there.' });
@@ -533,5 +535,19 @@ describe('a build named as YOU SEE shows it (2026-11-22 run)', () => {
     expect(run(rig.ctx, rig.q, 'place_block', { item: 'plank', at: 'my build' }).at(-1)).toBe('place_block: You placed a planks block at (1.13, 0.13), 1.5 m up.');
     expect(call(rig.ctx, 'examine', { target: 'your build (3 blocks)' })).toMatchObject({ ok: true });
     expect(call(rig.ctx, 'look_at', { target: 'your build' })).toMatchObject({ ok: true });
+  });
+});
+
+describe('the height a refused build hints at (2026-11-22 run, on the mountain)', () => {
+  it('is where the block goes without a height, on a slope too', () => {
+    const w = full();
+    const rig = makeRig(w);
+    stand(w, rig.ctx.agent, -1.8, -10.3);                                     // on the mountain's slope, 6 m up
+    hold(rig.ctx, 'plank');
+    const refused = call(rig.ctx, 'build', { material: 'plank', at: '-1.3,-10.8', height: 2.5 });
+    const hinted = /Without a height it goes on top there, ([\d.]+) m up\.$/.exec(refused.message)?.[1];
+    expect(refused.ok, refused.message).toBe(false);
+    expect(hinted, refused.message).toBeDefined();
+    expect(build(rig, { material: 'plank', at: '-1.3,-10.8' }).at(-1)).toBe(`build: You placed a planks block at (-1.38, -10.88), ${hinted} m up.`);
   });
 });
