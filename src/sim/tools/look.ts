@@ -5,7 +5,7 @@ import type { Pos, XY } from '../../shared/geometry';
 import { ITEM_DEFS, pluralOf } from '../../shared/items';
 import { chestContents, pilesOf } from '../bag';
 import { doingPhrase, looksAfter, looksOf } from '../doing';
-import { chestMark, chestOwner, homeMark, itemOwner } from '../law/homes';
+import { chestMark, chestOwner, homeMark, hostOf, itemOwner } from '../law/homes';
 import { anyVitalOn } from '../vitals';
 import { ownerMark } from '../text';
 import { LOOKOUT_WORDS, PATHS_SINCE_RULES, wayNote } from '../paths';
@@ -74,7 +74,7 @@ const berryLine = (n: number, what: string, pick: boolean): string =>
 
 function examine(ctx: ToolContext, args: Record<string, unknown>) {
   const { world, agent } = ctx;
-  const t = world.resolveTarget(String(args.target), agent.pos);
+  const t = world.resolveTarget(String(args.target), agent.pos, agent.id, hostOf(world, ctx.sys.homes, agent.id));
   if (t.kind === 'error') return { ok: false, message: t.message };
   const edge = t.kind === 'place' ? t.place.radius : 0;
   const range = sightOf(world, agent);

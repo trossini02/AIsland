@@ -84,3 +84,23 @@ describe('builtClusters', () => {
     }
   });
 });
+
+describe('a build as YOU SEE names it, as a target (2026-11-22 run)', () => {
+  it('"your build", "my build" and "Blue\'s build" (with its count mark) are the nearest block of that build', () => {
+    const { w, red, blue, put } = setup();
+    put(4, 0, 0, red); put(4, 0, 1, red);                             // Red's, 1 m east
+    put(40, 0, 0, red);                                               // Red's too, farther
+    put(0, 8, 0, blue);                                               // Blue's, 2 m south
+    const mine = builtClusters(w, here, 15).find((c) => c.owner === red.id)!.nearest;
+    const theirs = builtClusters(w, here, 15).find((c) => c.owner === blue.id)!.nearest;
+    const at = (p: { x: number; y: number }) => ({ kind: 'point', at: { x: p.x, y: p.y } });
+    expect(w.resolveTarget('your build', here, red.id)).toEqual(at(mine));
+    expect(w.resolveTarget('my build', here, red.id)).toEqual(at(mine));
+    expect(w.resolveTarget('your build (2 blocks)', here, red.id)).toEqual(at(mine));
+    expect(w.resolveTarget("Blue's build", here, red.id)).toEqual(at(theirs));
+    expect(w.resolveTarget("blue's build", here)).toEqual(at(theirs));
+    expect(w.resolveTarget("Green's build", here, red.id)).toMatchObject({ kind: 'error' });
+    expect(w.resolveTarget('your build', here)).toMatchObject({ kind: 'error' });   // whose "your" is, unknown
+    expect(w.resolveTarget('your build', here, blue.id)).toEqual(at(theirs));
+  });
+});

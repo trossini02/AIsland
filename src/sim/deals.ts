@@ -27,7 +27,7 @@ function kindNamed(word: string): ItemKind | null {
 }
 
 /**
- * One side of a trade as an agent wrote it: up to DEAL.maxItems items (ids or kinds, a kind with or without "a") and/or
+ * One side of a trade as an agent wrote it: up to DEAL.maxItems items (ids or kinds, a kind with "a" or a count) and/or
  * "N coins", separated by commas or "and". "shell#3, 2 coins" → { items: ['shell#3'], coins: 2 }. Empty text is an empty side.
  */
 export function parseSide(text: string): DealSide | { error: string } {
@@ -42,10 +42,13 @@ export function parseSide(text: string): DealSide | { error: string } {
       continue;
     }
     const word = part.replace(/^(a|an)\s+/i, '');
-    const id = /^([a-z_]+)#(\d+)$/i.exec(word);
-    const kind = id ? kindNamed(id[1]) : kindNamed(word);
-    if (!kind) return { error: `"${part}" isn't an item or coins. Name items by id (shell#3) or kind (shell), and coins like "2 coins".` };
-    side.items.push(id ? word.toLowerCase() : kind);
+    const counted = /^(\d+)\s+(.+)$/.exec(word);              // "4 planks": that many of a kind (never of an id)
+    const id = counted ? null : /^([a-z_]+)#(\d+)$/i.exec(word);
+    const kind = counted ? (counted[2].includes('#') ? null : kindNamed(counted[2])) : id ? kindNamed(id[1]) : kindNamed(word);
+    const n = counted ? Number(counted[1]) : 1;
+    if (!kind || n < 1) return { error: `"${part}" isn't an item or coins. Name items by id (shell#3) or kind (shell), and coins like "2 coins".` };
+    if (side.items.length + n > DEAL.maxItems) return { error: `At most ${DEAL.maxItems} items on each side.` };
+    for (let i = 0; i < n; i++) side.items.push(id ? word.toLowerCase() : kind);
   }
   if (side.items.length > DEAL.maxItems) return { error: `At most ${DEAL.maxItems} items on each side.` };
   return side;

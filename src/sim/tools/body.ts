@@ -2,6 +2,7 @@ import { isSolid } from '../../shared/blocks';
 import type { AgentBody, ObjectKind, WorldObject } from '../../shared/entities';
 import { bearingDeg, compass8, dist2, type Pos, type XY } from '../../shared/geometry';
 import { ITEM_DEFS } from '../../shared/items';
+import { hostOf } from '../law/homes';
 import { type Activity, walkAlong } from '../movement';
 import { HIDE, inSight } from '../sight';
 import { CELL } from '../voxels';
@@ -154,7 +155,7 @@ function hide(ctx: ToolContext): ToolResult {
 
 /** The target of a look or a point, or the refusal (resolveTarget's words, or the agent itself). */
 function aimed(ctx: ToolContext, raw: unknown, verb: string): Exclude<Target, { kind: 'error' }> | { ok: false; message: string } {
-  const t = ctx.world.resolveTarget(String(raw ?? ''), ctx.agent.pos);
+  const t = ctx.world.resolveTarget(String(raw ?? ''), ctx.agent.pos, ctx.agent.id, hostOf(ctx.world, ctx.sys.homes, ctx.agent.id));
   if (t.kind === 'error') return { ok: false, message: t.message };
   if (t.kind === 'agent' && t.agent.id === ctx.agent.id) return { ok: false, message: `You can't ${verb} yourself.` };
   return t;

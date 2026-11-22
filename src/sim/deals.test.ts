@@ -44,6 +44,16 @@ describe('parseSide', () => {
     expect(parseSide('sand')).toEqual({ items: ['sand'], coins: 0 });            // "and" inside a word is no separator
   });
 
+  it('reads a count before a kind as that many ("4 planks"), as agents write it', () => {
+    expect(parseSide('4 planks')).toEqual({ items: ['plank', 'plank', 'plank', 'plank'], coins: 0 });
+    expect(parseSide('2 stone blocks, 3 coins')).toEqual({ items: ['stone_block', 'stone_block'], coins: 3 });
+    expect(parseSide('3 planks, a stone')).toEqual({ items: ['plank', 'plank', 'plank', 'stone'], coins: 0 });
+    expect(parseSide('5 planks')).toEqual({ error: 'At most 4 items on each side.' });
+    expect(parseSide('999999999 planks')).toEqual({ error: 'At most 4 items on each side.' });
+    expect(parseSide('0 planks')).toHaveProperty('error');
+    expect(parseSide('2 shell#3')).toHaveProperty('error');
+  });
+
   it(`refuses more than ${DEAL.maxItems} items, odd coins and things that are not items`, () => {
     expect(parseSide('shell, shell, fish, stick, stone')).toEqual({ error: 'At most 4 items on each side.' });
     const odd = { error: 'Coins come in whole numbers, said once, like "2 coins".' };

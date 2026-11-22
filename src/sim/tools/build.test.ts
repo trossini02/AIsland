@@ -520,3 +520,18 @@ describe('who gets build', () => {
     expect(t.description).not.toMatch(/crime|illegal|forbidden|steal|theft/i);
   });
 });
+
+describe('a build named as YOU SEE shows it (2026-11-22 run)', () => {
+  it('build, place_block, examine and look_at take "your build"', () => {
+    const w = flat();
+    const rig = makeRig(w);
+    hold(rig.ctx, 'plank');
+    build(rig, { material: 'plank', at: '1.1,0.1' });
+    hold(rig.ctx, 'plank');
+    expect(build(rig, { material: 'plank', at: 'your build' }).at(-1)).toBe('build: You placed a planks block at (1.13, 0.13), 1.25 m up.');
+    hold(rig.ctx, 'plank');
+    expect(run(rig.ctx, rig.q, 'place_block', { item: 'plank', at: 'my build' }).at(-1)).toBe('place_block: You placed a planks block at (1.13, 0.13), 1.5 m up.');
+    expect(call(rig.ctx, 'examine', { target: 'your build (3 blocks)' })).toMatchObject({ ok: true });
+    expect(call(rig.ctx, 'look_at', { target: 'your build' })).toMatchObject({ ok: true });
+  });
+});

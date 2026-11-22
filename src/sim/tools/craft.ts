@@ -6,6 +6,7 @@ import { ITEM_DEFS, itemPhrase, matchesKind } from '../../shared/items';
 import { bagFull } from '../bag';
 import { JAILED_DIG, bigRockIn, chipBigRock } from '../itemUse';
 import { ownerOfCell } from '../law/crimes';
+import { hostOf } from '../law/homes';
 import { BODY_H } from '../movement';
 import { RECIPES, gatherMaterials, noun, recipeNamed, type Gathered, type Recipe } from '../recipes';
 import { CELL } from '../voxels';
@@ -241,7 +242,7 @@ function mineNear(ctx: ToolContext, near: XY, r: number, natureOnly: boolean, wh
 function spotOf(ctx: ToolContext, raw: string): XY | Outcome {
   const text = raw.trim();
   if (!text) return { ok: false, message: SPOT_GUIDE };
-  const t = ctx.world.resolveTarget(text, ctx.agent.pos);
+  const t = ctx.world.resolveTarget(text, ctx.agent.pos, ctx.agent.id, hostOf(ctx.world, ctx.sys.homes, ctx.agent.id));
   if (t.kind === 'error') return { ok: false, message: t.message };
   if (t.kind === 'agent') return { ok: false, message: SPOT_GUIDE };
   return t.at;

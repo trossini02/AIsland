@@ -4,6 +4,7 @@ import { OBJECT_DESCRIPTIONS, type AgentBody, type GeneratedWorld, type Item, ty
 import { ITEM_DEFS, matchesKind } from '../shared/items';
 import { dist2 } from '../shared/geometry';
 import type { Pos, XY } from '../shared/geometry';
+import { builtClusters } from './builds';
 import { SimClock } from './clock';
 import { applyFall, surfaceBelow } from './movement';
 import { restingHeightOf } from './physics';
@@ -434,7 +435,15 @@ export class World {
       }
     }
 
-    const nearest = <T extends { pos: Pos }>(all: Iterable<T>, ok: (t: T) => boolean, range: number): T | undefined =>
+    // A build as YOU SEE names it ("your build", "Blue's build"): the nearest block of that agent's nearest build.
+    const built = /^(?:(my|your)|(.+)['’]s) build$/.exec(key);
+    const builder = built ? (built[1] ? self : [...this.agents.values()].find((a) => norm(a.name) === norm(built[2]))?.id) : undefined;
+    if (builder) {
+      const b = builtClusters(this, from, Infinity).find((c) => c.owner === builder);
+      return b ? { kind: 'point', at: { x: b.nearest.x, y: b.nearest.y } } : { kind: 'error', message: `You don't see ${raw}.` };
+    }
+
+    const nearest =<T extends { pos: Pos }>(all: Iterable<T>, ok: (t: T) => boolean, range: number): T | undefined =>
       [...all].filter(t => ok(t) && dist2(from, t.pos) <= range).sort((a, b) => dist2(from, a.pos) - dist2(from, b.pos))[0];
 
     // A word that names an object kind as well as an item kind (Task 3.9: door, chest) means the object: the nearest
