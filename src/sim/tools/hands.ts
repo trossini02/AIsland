@@ -6,6 +6,7 @@ import { bearingDeg, compass8, dist2, type Pos, type XY } from '../../shared/geo
 import { ITEM_DEFS, kindKey, matchesKind, pluralOf } from '../../shared/items';
 import { bagFull } from '../bag';
 import { walkFrom } from '../beds';
+import { doorOfHome, inwardOf } from '../doors';
 import type { PathResult } from '../nav';
 import { ITEM_USE } from '../itemUse';
 import { itemOwner } from '../law/homes';
@@ -158,6 +159,43 @@ export function stopWithin(path: PathResult, at: { x: number; y: number }, slack
 const NO_WAY = "You can't find a way there from here.";
 
 /**
+ * How far out from a door its doorstep is (whole-branch review sim I-1): beyond the door's opening distance (DOOR_OPEN_M,
+ * 1 m), so someone waiting there doesn't hold the door open for the zombies.
+ */
+const DOORSTEP_M = 1.5;
+
+/**
+ * The doorstep of the home whose inside holds `seen`, when that is another agent's home the walker doesn't live in
+ * (whole-branch review sim I-1: sight goes through walls, so a sighting can lie in someone's bed, and walking there would
+ * be trespassing): DOORSTEP_M out from its door, straight out; with its door gone, the spot DOORSTEP_M outside its
+ * footprint nearest `seen`. `whose`: "Green's". Null when the spot is in no home, in a home nobody owns, or in one the
+ * walker lives in.
+ */
+export function doorstepOf(ctx: ToolContext, seen: XY): { at: XY; whose: string } | null {
+  const { world, agent, sys } = ctx;
+  const home = sys.homes?.homeAt(seen);
+  if (!home || home.owner === null || sys.homes!.livesIn(home.owner, agent.id)) return null;
+  const whose = `${world.agents.get(home.owner)?.name ?? 'someone'}'s`;
+  const obj = world.objects.get(home.id);
+  const door = obj ? doorOfHome(world, obj) : null;
+  const inward = door ? inwardOf(door) : null;
+  if (door && inward) return { at: { x: door.pos.x - inward.x * DOORSTEP_M, y: door.pos.y - inward.y * DOORSTEP_M }, whose };
+  const r = home.area;
+  const x = Math.min(r.x1, Math.max(r.x0, seen.x)), y = Math.min(r.y1, Math.max(r.y0, seen.y));
+  const out = [{ x: r.x0 - DOORSTEP_M, y }, { x: r.x1 + DOORSTEP_M, y }, { x, y: r.y0 - DOORSTEP_M }, { x, y: r.y1 + DOORSTEP_M }];
+  return { at: out.sort((a, b) => dist2(a, seen) - dist2(b, seen))[0], whose };
+}
+
+/**
+ * A walk activity's `doorstep` (the owner, 2026-11-26: no trespassing by mistake): where its way ends in another agent's
+ * home, that home's doorstep, where the action queue stops it while going in would be trespassing (Homes.trespassAt).
+ */
+export function doorstepFor(ctx: ToolContext, path: PathResult): { doorstep?: { at: XY; whose: string } } {
+  const doorstep = doorstepOf(ctx, path.points[path.points.length - 1]);
+  return doorstep ? { doorstep } : {};
+}
+
+/**
  * The way from the agent to `at` for a walk that counts as arrived within `slack`, or the words why there is none
  * (`noWay` when there is no path at all). A prisoner's way keeps inside its jail cell (Task 4.6), and one that can't
  * end within `slack` of `at` is refused in the jail's words ("You're in jail until Day 2, 03:00."): no walk leads out.
@@ -244,7 +282,7 @@ export function walkThen(
   const path = stopWithin(way, at, slack);
   const unfit = fits?.(path.points[path.points.length - 1]);
   if (unfit) return unfit;
-  const activity: Activity = { kind: 'walk', path, idx: 1, run: false, goal, then, plannedAt: ctx.world.blockChanges };
+  const activity: Activity = { kind: 'walk', path, idx: 1, run: false, goal, then, plannedAt: ctx.world.blockChanges, ...doorstepFor(ctx, path) };
   return {
     ok: true, message: `You set off for ${goal} (about ${Math.round(path.lengthM)} m).`, activity,
     finish: () => {
@@ -269,7 +307,7 @@ export function walkUpTo(
   const way = wayTo(ctx, spot, slack, noWay);
   if ('message' in way) return { ok: false, message: way.message };
   const path = stopWithin(way, spot, slack, ok);
-  const activity: Activity = { kind: 'walk', path, idx: 1, run: false, goal, then: null, plannedAt: ctx.world.blockChanges };
+  const activity: Activity = { kind: 'walk', path, idx: 1, run: false, goal, then: null, plannedAt: ctx.world.blockChanges, ...doorstepFor(ctx, path) };
   return {
     ok: true, message: `You set off for ${goal} (about ${Math.round(path.lengthM)} m).`, activity,
     finish: () => {

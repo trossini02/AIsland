@@ -83,18 +83,19 @@ export function baselineSetups(change: AgentChange = same, world: WorldChange = 
 // Task TR (R-OF6, Ruling PF): new runs are made on world version 3, which has no running track, so build's and smash's lines drop their track words (-41 chars in every Full and Big prompt; the Classic prompt and every schema unchanged); with worldgenVersion 2 put back every hash is the parent's pin (checked against c53a344); intended text only.
 // Merge M3 (R-OF6; lanes A and B): housekeeping part 2's tool words and Task TR's version-3 build and smash lines together (build's line is H2's with no running-track words; smash's is TR's); re-pinned by command (task-TR-scripts newpins.ts) on the merged code; with worldgenVersion 2 put back every hash is lane A's pin (56f5cf8), and with H2's old words put back every hash is lane B's pin (0d95c4e); the Classic prompt and every schema unchanged; intended text only.
 // Final fix round FX1 (R-OF6; whole-branch review sim m-1, tools M2, M4, M5): the laws' trespassing clause now says going in while nobody who lives there is in, uninvited, or staying after being asked to leave (a guest let in while someone was home may stay on, P9), and the ownership sentence 'What you carry, unless it was someone else's, …' (+54 characters, about 14 tokens, in every Full and Big prompt); take's and chop's lines say bag, not hands (-4); the needs paragraph names only the fun the agent's tools offer (every one on here, so word for word as before); re-pinned by command (task-TR-scripts newpins.ts) on a clean copy of HEAD plus these changes; Full and Big prompts move, the Classic prompt and every schema unchanged; intended text only.
+// No trespassing by mistake (2026-11-26, the owner): go_to gains `enter` ("Go in though nobody who lives there is in: trespassing."), paid for by run's "Faster." and "You swim and climb steep ground on your own." (+46 characters in every prompt); schemas unchanged (args are JSON text, Ruling LN); re-pinned by command (task-TR-scripts newpins.ts); intended text only.
 export const BASELINE_PROMPTS: [string, string][][] = [
   [
-    ['71cc12e0f4e93a43f8dbb56260b5750f4ade5de04056450e966e1c3503d42b4e', 'bb9a464e594a95e53d32dd13630af6d88dea6de049d5fb5eedc0180d66297979'],
-    ['f86a9affcbe0ea747f2ad21d10e2bf5d8ceb6ff38d3d50b67a53162dcc3310f7', 'bb9a464e594a95e53d32dd13630af6d88dea6de049d5fb5eedc0180d66297979'],
+    ['41bbc8c23143d1cb8b98906adc154fbfbb5b1bfbe1b2e9fc4f218c16edfb395f', 'bb9a464e594a95e53d32dd13630af6d88dea6de049d5fb5eedc0180d66297979'],
+    ['7d73dc8e8bba2c1b2c311e53d21e89155e4b8048976719e29c9dfff633039a73', 'bb9a464e594a95e53d32dd13630af6d88dea6de049d5fb5eedc0180d66297979'],
   ],
   [
-    ['dda7b9431a7121b51fee1d44bcfeb2ded73b0c0ededeb9f153ddc9757d10960c', 'c4cb10f3e5a6206341408314d7539dea3613781fbace9086b7da685bb5dedc40'],
+    ['c6b4932390fb30e6f39e515533012486a0642c1841c6e66d5d8d078c1d3451ec', 'c4cb10f3e5a6206341408314d7539dea3613781fbace9086b7da685bb5dedc40'],
   ],
   [
-    ['96e13d433dac6131a0744a8ada4670b67889b0f7f049a3434943e16f1131178b', '5aed61a7abeb4231238950f1133ca07088e41ef74679596429c5ce66abd5e1b0'],
-    ['208076e6ba29532188c270f6c5b340fb7d46690f219c1162ce2cab7062b2ef79', '790d61643f9e2ba6a1fe0860b7c62cfbd841566e1285ab0898921ffbfce14fa7'],
-    ['6547a0009940886cec82bfc1db1e1aa6311c231075459715c1e2c50058b14f9f', '4b867dd3b1ee06a1f2ef1bc9eca9d0e20b329065407a927175384992f38be72f'],
+    ['01d41bc2302c37ddb4e18c4cd0d6a3bb036fda5d9056abe67bfb8591ef60fa41', '5aed61a7abeb4231238950f1133ca07088e41ef74679596429c5ce66abd5e1b0'],
+    ['190f36972560683bc543fe83ff4357688de28d56524c8424c4019c60f143cbd0', '790d61643f9e2ba6a1fe0860b7c62cfbd841566e1285ab0898921ffbfce14fa7'],
+    ['474c3850f73b0f8edd771f27e2bab91cfdad50687eb370001bed5597dd3ecb37', '4b867dd3b1ee06a1f2ef1bc9eca9d0e20b329065407a927175384992f38be72f'],
   ],
 ];
 
@@ -152,10 +153,11 @@ export function promptHashes(setups: RunConfig[]): [string, string][][] {
 // Final fix round FX1 (R-OF6; whole-branch review tools I1, M1): PEOPLE says 'Heard/talked N times' and 'Last heard (…)' for what it kept (talk the viewer overheard counts, as before: only the words changed), and a home's place is named without 'the' ('near home 2', 'last seen at home 1', 'You arrived at home 1.'); `sent` moves with those and the prompt's law and tool words; the same 217 turns, decisions unchanged; re-pinned by command on a clean copy; intended text only.
 // Merge M4 (R-OF6; lane A's final fix round FX1 into Task PV): observations and `sent` carry both changes' words (FX1's PEOPLE wording and 'near home 2', PV's paths, door sides and height from rules 4); the same 229 turns as Task PV; re-pinned by command on the merged code; with the run's rules not passed to the observation every pin is lane A's (590565f); intended text only.
 // Wider gap (2026-11-22 run, the owner's photo): standing agents keep 0.7 m apart, not 0.4, so the Demo explorers stand a little farther from each other and what they see moves; the same 229 turns; with the gap put back at 0.4 it is the parent's pin (checked on 11c61b3); re-pinned by command (task-TR-scripts newpins.ts).
+// No trespassing by mistake (2026-11-26, the owner): a walk that would end in another agent's home while nobody who lives there is in stops at its door ("You're at Blue's door. ..."), so the Demo explorers' pick_up of a thing lying in the other's home and their go_to home 2 end there, no trespass logged, and they decide differently: 231 turns (was 229); `sent` moves with that and go_to's line; with the door stop switched off decisions and observations are the parent's pin (checked against f5a00ba on BASELINE_RUN); re-pinned by command (task-TR-scripts newpins.ts).
 export const BASELINE_RUN = {
-  decisions: 229,
-  observations: '962a0d4091684ac6169a068a3541785e95ffbe2ce07660e5c24e0e15fff024f6',
-  sent: '3d46a4dfac7a46ab06939ff86410da73f5fd2f144a7f115df104a71c539fa2c1',
+  decisions: 231,
+  observations: '772deef2e91e48109fc7528883e2ffa3a9b6aa8ba780f4c2eca707a5c3e1ba33',
+  sent: '17802d3a960973a9556d42e311ed1173844d26868c90a401c3130d75c5cebfa9',
 };
 
 /** Smarter agents on, every part ticked (a world change for the pins below). */
@@ -201,18 +203,19 @@ export const smarterOn: WorldChange = (w) => ({ ...w, smarter: { ...SMARTER_OFF,
 // Task TR (R-OF6, Ruling PF): new runs are made on world version 3, which has no running track, so build's and smash's lines drop their track words (-41 chars in every Full and Big prompt; the Classic prompt and every schema unchanged); with worldgenVersion 2 put back every hash is the parent's pin (checked against c53a344); intended text only.
 // Merge M3 (R-OF6; lanes A and B): housekeeping part 2's tool words and Task TR's version-3 build and smash lines together (build's line is H2's with no running-track words; smash's is TR's); re-pinned by command (task-TR-scripts newpins.ts) on the merged code; with worldgenVersion 2 put back every hash is lane A's pin (56f5cf8), and with H2's old words put back every hash is lane B's pin (0d95c4e); the Classic prompt and every schema unchanged; intended text only.
 // Final fix round FX1 (R-OF6; whole-branch review sim m-1, tools M2, M4, M5): the laws' trespassing clause now says going in while nobody who lives there is in, uninvited, or staying after being asked to leave (a guest let in while someone was home may stay on, P9), and the ownership sentence 'What you carry, unless it was someone else's, …' (+54 characters, about 14 tokens, in every Full and Big prompt); take's and chop's lines say bag, not hands (-4); the needs paragraph names only the fun the agent's tools offer (every one on here, so word for word as before); re-pinned by command (task-TR-scripts newpins.ts) on a clean copy of HEAD plus these changes; Full and Big prompts move, the Classic prompt and every schema unchanged; intended text only.
+// No trespassing by mistake (2026-11-26, the owner): go_to gains `enter` ("Go in though nobody who lives there is in: trespassing."), paid for by run's "Faster." and "You swim and climb steep ground on your own." (+46 characters in every prompt); schemas unchanged (args are JSON text, Ruling LN); re-pinned by command (task-TR-scripts newpins.ts); intended text only.
 export const SMARTER_ON_PROMPTS: [string, string][][] = [
   [
-    ['077be8864ace89149f20590726ce60136413b3d136ba7017e61eec1cb5c14d4a', 'c069597c13cba02440ba859d93258fb710f1e3ed0f874f307953156860e253b1'],
-    ['da6d217ea362f06b0cb957e885945ecba39d02f892ab2acfdde18e64317ebeb7', 'c069597c13cba02440ba859d93258fb710f1e3ed0f874f307953156860e253b1'],
+    ['015f347727d8748d447ad48cbae3c9cb17f63b36b90d6a5cbb52a239278c81d4', 'c069597c13cba02440ba859d93258fb710f1e3ed0f874f307953156860e253b1'],
+    ['3527a44181d107ea13ecc978a892153b3435362961fdb48e3bdb6380fdaadc19', 'c069597c13cba02440ba859d93258fb710f1e3ed0f874f307953156860e253b1'],
   ],
   [
-    ['4d17caa4a0600591aa1adfb5d65b2a499b62518f55c2b9f919d3ab49c88bf5db', '9bc36550a11c9ebc4c01bb55f9829d688546d7df9a8a462ef30072710c7fe3ac'],
+    ['c70a85738c8fa3d6d746b1c9f490d3868c30d04a841f654f2e5b7b05fc429eab', '9bc36550a11c9ebc4c01bb55f9829d688546d7df9a8a462ef30072710c7fe3ac'],
   ],
   [
-    ['5c25e288951dd9fea4381b0037683c65d7c13f0b801a3af45eca10f4810d5e6d', '703a9f531c451224764eb3c695e035d4133b2807346bcd80db0cdb6dd8775f84'],
-    ['75d9cb143b08e91be88f2cbae457c314602aec948a4caa98e4123942f8022110', '8df8c86115e7a3abe980bb0887079de4bdbb7fe3ce1ce4f82c94d3029e39d8f7'],
-    ['7454498a7dbbd2d5e15238b50a30add48b452767b125aa9226214003b0dc81cf', '6bf2899507b2166d0f31429fadc66dd8a0224ba00a462a5b3b7acd28efb58650'],
+    ['47d501a5f7e271899e4ab3d9fb8b111a1559b686bb88908eab675fb4f7250814', '703a9f531c451224764eb3c695e035d4133b2807346bcd80db0cdb6dd8775f84'],
+    ['439b633a5fc555de1a0a7cf7376d81dfa22c8c6dd27ab4379249d60572679e46', '8df8c86115e7a3abe980bb0887079de4bdbb7fe3ce1ce4f82c94d3029e39d8f7'],
+    ['08b287fd4aa18ba29fc2e54d9095053c1bcd7561125fd4d3454b170b72f2c2a5', '6bf2899507b2166d0f31429fadc66dd8a0224ba00a462a5b3b7acd28efb58650'],
   ],
 ];
 
@@ -266,10 +269,11 @@ export const SMARTER_ON_PROMPTS: [string, string][][] = [
 // Final fix round FX1 (R-OF6; whole-branch review tools I1, M1): PEOPLE says 'Heard/talked N times' and 'Last heard (…)' for what it kept (talk the viewer overheard counts, as before: only the words changed), and a home's place is named without 'the' ('near home 2', 'last seen at home 1', 'You arrived at home 1.'); `sent` moves with those and the prompt's law and tool words; the same 217 turns, decisions unchanged; re-pinned by command on a clean copy; intended text only.
 // Merge M4 (R-OF6; lane A's final fix round FX1 into Task PV): observations and `sent` carry both changes' words (FX1's PEOPLE wording and 'near home 2', PV's paths, door sides and height from rules 4); the same 229 turns as Task PV; re-pinned by command on the merged code; with the run's rules not passed to the observation every pin is lane A's (590565f); intended text only.
 // Wider gap (2026-11-22 run, the owner's photo): standing agents keep 0.7 m apart, not 0.4, so the Demo explorers stand a little farther from each other and what they see moves; the same 229 turns; with the gap put back at 0.4 it is the parent's pin (checked on 11c61b3); re-pinned by command (task-TR-scripts newpins.ts).
+// No trespassing by mistake (2026-11-26, the owner): a walk that would end in another agent's home while nobody who lives there is in stops at its door ("You're at Blue's door. ..."), so the Demo explorers' pick_up of a thing lying in the other's home and their go_to home 2 end there, no trespass logged, and they decide differently: 231 turns (was 229); `sent` moves with that and go_to's line; with the door stop switched off decisions and observations are the parent's pin (checked against f5a00ba on BASELINE_RUN); re-pinned by command (task-TR-scripts newpins.ts).
 export const SMARTER_ON_RUN = {
-  decisions: 229,
-  observations: 'cd2480335d6f1fdaa82e07dd2e0b893dabc07b95f144d67f87b13b19221589cd',
-  sent: '37c187dad547cd1c134e60b4f857fe0f07f7e615ce50857b3d47e5ed351a1576',
+  decisions: 231,
+  observations: 'bc72559427d2dd9e693c4d19d779a0d333bb87604f6a2d12536a0ddcda40db47',
+  sent: '2b7ddab57a54dd6f0e990a4bed7d91d4df4b6cfa6b6aa2ba85732ce88f46cb5f',
 };
 
 /** The shared goal the goal pins use: everyone survives (Task 8.0i). */
@@ -315,33 +319,34 @@ export const PIN_GOAL = { id: 'survive' as const, n: null, place: null, text: nu
 // Task TR (R-OF6, Ruling PF): new runs are made on world version 3, which has no running track, so build's and smash's lines drop their track words (-41 chars in every Full and Big prompt; the Classic prompt and every schema unchanged); with worldgenVersion 2 put back every hash is the parent's pin (checked against c53a344); intended text only.
 // Merge M3 (R-OF6; lanes A and B): housekeeping part 2's tool words and Task TR's version-3 build and smash lines together (build's line is H2's with no running-track words; smash's is TR's); re-pinned by command (task-TR-scripts newpins.ts) on the merged code; with worldgenVersion 2 put back every hash is lane A's pin (56f5cf8), and with H2's old words put back every hash is lane B's pin (0d95c4e); the Classic prompt and every schema unchanged; intended text only.
 // Final fix round FX1 (R-OF6; whole-branch review sim m-1, tools M2, M4, M5): the laws' trespassing clause now says going in while nobody who lives there is in, uninvited, or staying after being asked to leave (a guest let in while someone was home may stay on, P9), and the ownership sentence 'What you carry, unless it was someone else's, …' (+54 characters, about 14 tokens, in every Full and Big prompt); take's and chop's lines say bag, not hands (-4); the needs paragraph names only the fun the agent's tools offer (every one on here, so word for word as before); re-pinned by command (task-TR-scripts newpins.ts) on a clean copy of HEAD plus these changes; Full and Big prompts move, the Classic prompt and every schema unchanged; intended text only.
+// No trespassing by mistake (2026-11-26, the owner): go_to gains `enter` ("Go in though nobody who lives there is in: trespassing."), paid for by run's "Faster." and "You swim and climb steep ground on your own." (+46 characters in every prompt); schemas unchanged (args are JSON text, Ruling LN); re-pinned by command (task-TR-scripts newpins.ts); intended text only.
 export const GOAL_PROMPTS: { smarterOff: [string, string][][]; smarterOn: [string, string][][] } = {
   smarterOff: [
     [
-      ['4f6f3a098fbbbff3cded556f51d228990483e8a8c606e484361f31fd58a3b204', 'bb9a464e594a95e53d32dd13630af6d88dea6de049d5fb5eedc0180d66297979'],
-      ['1ece290b42232e77f9ee6623d92779aec693a3787ca9b58c1a87fd7f46d659ed', 'bb9a464e594a95e53d32dd13630af6d88dea6de049d5fb5eedc0180d66297979'],
+      ['c41aed5fb162dccab4185df0809611a174876d2b5b0ba9e55301bad4eb41f0f0', 'bb9a464e594a95e53d32dd13630af6d88dea6de049d5fb5eedc0180d66297979'],
+      ['60ac8bb1bdffa02c36f1a4caab8490748cd66c89c65b12993661321b04edd10b', 'bb9a464e594a95e53d32dd13630af6d88dea6de049d5fb5eedc0180d66297979'],
     ],
     [
-      ['8b570d76111ee66efb03c3bb7248943a664583a9e07fff52b8bfd73421f1dc4a', 'c4cb10f3e5a6206341408314d7539dea3613781fbace9086b7da685bb5dedc40'],
+      ['2575190526ce4b7fad2e378fe32193281631893f8280e6d13286d25a8eeeb5f6', 'c4cb10f3e5a6206341408314d7539dea3613781fbace9086b7da685bb5dedc40'],
     ],
     [
-      ['8e4fc3767630869cfc237f17e3ebb2a72949c59b8bb5ac6ad8c71303e880c003', '5aed61a7abeb4231238950f1133ca07088e41ef74679596429c5ce66abd5e1b0'],
-      ['27f8be679ad94d7f22c40172d4d9da2ec42ea6502be98c59904f0573cb31fa2c', '790d61643f9e2ba6a1fe0860b7c62cfbd841566e1285ab0898921ffbfce14fa7'],
-      ['02373350363729279a8792b1b0717953d19799e5127459427f0b0c05742c226d', '4b867dd3b1ee06a1f2ef1bc9eca9d0e20b329065407a927175384992f38be72f'],
+      ['989a614935704b754a2808a9a1fbd9af860424b73627f3f803f651c21916400c', '5aed61a7abeb4231238950f1133ca07088e41ef74679596429c5ce66abd5e1b0'],
+      ['244c73944631e8f9654d7f48d9ec02e7aeb256725b151e941cb836873388827b', '790d61643f9e2ba6a1fe0860b7c62cfbd841566e1285ab0898921ffbfce14fa7'],
+      ['15ee35416be4b2fa7828a28f8c2b35d1b0df8b00a63d89005ca3c4abdbae4f5b', '4b867dd3b1ee06a1f2ef1bc9eca9d0e20b329065407a927175384992f38be72f'],
     ],
   ],
   smarterOn: [
     [
-      ['a5cdf48c255236905e10b10fe62c1b655bbb10d8ae0ca271370f3e4b40b7c73c', 'c069597c13cba02440ba859d93258fb710f1e3ed0f874f307953156860e253b1'],
-      ['b005cf4f1fe78d51184f9d6be9aed910d98a620c29f8d78048d3bf2641626b33', 'c069597c13cba02440ba859d93258fb710f1e3ed0f874f307953156860e253b1'],
+      ['9f8b7a426e144d5912440b3ba1ace49e6a42f5fec518adf97aeed4dbab12f006', 'c069597c13cba02440ba859d93258fb710f1e3ed0f874f307953156860e253b1'],
+      ['f567a509876616c6c1b9f77061895504b628290e86fdf137e25023b16649ae64', 'c069597c13cba02440ba859d93258fb710f1e3ed0f874f307953156860e253b1'],
     ],
     [
-      ['ee713c2de46769ca8e47200dcf7868a64fecd8276b72a5f25d64bb545c967312', '9bc36550a11c9ebc4c01bb55f9829d688546d7df9a8a462ef30072710c7fe3ac'],
+      ['413924988b0fb0ca06f6ea70d57e2ddaafca74bf76439064a0bd2fe4e6ecef93', '9bc36550a11c9ebc4c01bb55f9829d688546d7df9a8a462ef30072710c7fe3ac'],
     ],
     [
-      ['d1ab17d56fffea7c5b5a9f19fe619960eb20187f1b446a79ea3d54614ec3df21', '703a9f531c451224764eb3c695e035d4133b2807346bcd80db0cdb6dd8775f84'],
-      ['ed168e66e038ff3627dad4486e6303b49ed08ca5c92083d8cc835830ab5f6459', '8df8c86115e7a3abe980bb0887079de4bdbb7fe3ce1ce4f82c94d3029e39d8f7'],
-      ['9b12213b9e7c7457db24d714d5c96816dcffd84b50b4aeeeb4d3db4a15f5f62a', '6bf2899507b2166d0f31429fadc66dd8a0224ba00a462a5b3b7acd28efb58650'],
+      ['174dd2e9df971383618f8fb3d3adc8e2fa562b940dfd83ddd790055eafb32066', '703a9f531c451224764eb3c695e035d4133b2807346bcd80db0cdb6dd8775f84'],
+      ['34307c7d1942c6033b2a158b7ab77ea0c0cdff3fb18cef856c696bc6e4c0c1cf', '8df8c86115e7a3abe980bb0887079de4bdbb7fe3ce1ce4f82c94d3029e39d8f7'],
+      ['5f548614fb354666fa610cc05efb01a522ca9a9ce93d00660208eeec3a812ca2', '6bf2899507b2166d0f31429fadc66dd8a0224ba00a462a5b3b7acd28efb58650'],
     ],
   ],
 };
@@ -396,9 +401,10 @@ export const GOAL_PROMPTS: { smarterOff: [string, string][][]; smarterOn: [strin
 // Final fix round FX1 (R-OF6; whole-branch review tools I1, M1): PEOPLE says 'Heard/talked N times' and 'Last heard (…)' for what it kept (talk the viewer overheard counts, as before: only the words changed), and a home's place is named without 'the' ('near home 2', 'last seen at home 1', 'You arrived at home 1.'); `sent` moves with those and the prompt's law and tool words; the same 217 turns, decisions unchanged; re-pinned by command on a clean copy; intended text only.
 // Merge M4 (R-OF6; lane A's final fix round FX1 into Task PV): observations and `sent` carry both changes' words (FX1's PEOPLE wording and 'near home 2', PV's paths, door sides and height from rules 4); the same 229 turns as Task PV; re-pinned by command on the merged code; with the run's rules not passed to the observation every pin is lane A's (590565f); intended text only.
 // Wider gap (2026-11-22 run, the owner's photo): standing agents keep 0.7 m apart, not 0.4, so the Demo explorers stand a little farther from each other and what they see moves; the same 229 turns; with the gap put back at 0.4 it is the parent's pin (checked on 11c61b3); re-pinned by command (task-TR-scripts newpins.ts).
+// No trespassing by mistake (2026-11-26, the owner): a walk that would end in another agent's home while nobody who lives there is in stops at its door ("You're at Blue's door. ..."), so the Demo explorers' pick_up of a thing lying in the other's home and their go_to home 2 end there, no trespass logged, and they decide differently: 231 turns (was 229); `sent` moves with that and go_to's line; with the door stop switched off decisions and observations are the parent's pin (checked against f5a00ba on BASELINE_RUN); re-pinned by command (task-TR-scripts newpins.ts).
 export const GOAL_RUN = {
-  smarterOff: { decisions: 229, observations: '962a0d4091684ac6169a068a3541785e95ffbe2ce07660e5c24e0e15fff024f6', sent: '1493b78110c06998ffaeb30765334e10972bb6fda27616f4ced3c853213821da' },
-  smarterOn: { decisions: 229, observations: 'cd2480335d6f1fdaa82e07dd2e0b893dabc07b95f144d67f87b13b19221589cd', sent: '529b8d47a612e98b4255d513c2b3232184c76b424d536b5ea8b9670aa7459dac' },
+  smarterOff: { decisions: 231, observations: '772deef2e91e48109fc7528883e2ffa3a9b6aa8ba780f4c2eca707a5c3e1ba33', sent: 'd477cdd08d7cce10f7ce0b26285fdc776de90888fbb5e2ccec6ba58eb4ea5294' },
+  smarterOn: { decisions: 231, observations: 'bc72559427d2dd9e693c4d19d779a0d333bb87604f6a2d12536a0ddcda40db47', sent: '662dab0837f69d88e5652b52458e3f71cf2d6f51ba774c3af4e958fe105e560b' },
 };
 
 /**

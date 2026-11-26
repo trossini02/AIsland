@@ -63,11 +63,11 @@ describe('ActionQueue', () => {
   });
   it('an unknown parameter is reported, that call does not run, and the rest of the decision does (Ruling LN)', () => {
     const lines = rig.q.accept(rig.ctx, [{ tool: 'go_to', args: { target: 'big rock', speed: 'fast' } }, { tool: 'look_around', args: {} }], tools);
-    expect(lines[0]).toBe('go_to: unknown parameter "speed" (it takes: target, run?).');
+    expect(lines[0]).toBe('go_to: unknown parameter "speed" (it takes: target, run?, enter?).');
     expect(lines[1]).toMatch(/^look_around: /);
     expect(rig.q.current).toBeNull();
     expect(rig.events.find((e) => e.type === 'action' && e.tool === 'go_to'))
-      .toMatchObject({ ok: false, message: 'unknown parameter "speed" (it takes: target, run?).', args: { target: 'big rock', speed: 'fast' } });
+      .toMatchObject({ ok: false, message: 'unknown parameter "speed" (it takes: target, run?, enter?).', args: { target: 'big rock', speed: 'fast' } });
   });
   it('names every unknown parameter before anything else, and says when a tool takes none', () => {
     const lines = rig.q.accept(rig.ctx, [{ tool: 'throw', args: { dir: 'north', power: 3 } }, { tool: 'look_around', args: { radius: 10 } }], tools);
@@ -79,7 +79,7 @@ describe('ActionQueue', () => {
   it('args that were not a JSON object are reported, and that call does not run (Ruling LN)', () => {
     const lines = rig.q.accept(rig.ctx, [{ tool: 'go_to', args: {}, argsText: 'big rock' }, { tool: 'jump', args: {}, argsText: '[1]' }, { tool: 'look_around', args: {} }], tools);
     expect(lines).toEqual([
-      'go_to: its args must be a JSON object, like {"target": "..."} (it takes: target, run?).',
+      'go_to: its args must be a JSON object, like {"target": "..."} (it takes: target, run?, enter?).',
       'jump: its args must be a JSON object, like {} (it takes no parameters).',
       expect.stringMatching(/^look_around: /),
     ]);
@@ -96,7 +96,7 @@ describe('ActionQueue', () => {
   it('validateArgs refuses args that are not an object at all', () => {
     const goTo = tools.find((t) => t.name === 'go_to')!;
     for (const bad of ['big rock', [1], 5, null]) {
-      expect(validateArgs(goTo, bad), String(bad)).toEqual({ ok: false, message: 'its args must be a JSON object, like {"target": "..."} (it takes: target, run?).' });
+      expect(validateArgs(goTo, bad), String(bad)).toEqual({ ok: false, message: 'its args must be a JSON object, like {"target": "..."} (it takes: target, run?, enter?).' });
     }
     expect(validateArgs(goTo, { target: 'big rock', run: null })).toEqual({ ok: true, args: { target: 'big rock' } });   // a null is a param left out
   });

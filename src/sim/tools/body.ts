@@ -2,12 +2,13 @@ import { isSolid } from '../../shared/blocks';
 import type { AgentBody, ObjectKind, WorldObject } from '../../shared/entities';
 import { bearingDeg, compass8, dist2, type Pos, type XY } from '../../shared/geometry';
 import { ITEM_DEFS } from '../../shared/items';
+import { keptOut } from '../actionQueue';
 import { hostOf } from '../law/homes';
 import { type Activity, walkAlong } from '../movement';
 import { HIDE, inSight } from '../sight';
 import { CELL } from '../voxels';
 import { norm, OBJECT_RANGE, REACH, type Target, type World } from '../world';
-import { otherAgent, walkThen, wayTo } from './hands';
+import { doorstepOf, otherAgent, walkThen, wayTo } from './hands';
 import { AGENT_PARAM } from './params';
 import { type ToolContext, type ToolDef, type ToolResult } from './registry';
 
@@ -198,13 +199,17 @@ function behind(a: AgentBody): XY {
 
 /**
  * Follows `target` for `seconds`: every FOLLOW.replanSeconds a new walk to the spot behind it, walked by this activity
- * itself. It ends when the time is up, or as lost when the target dies, is out of sight or has no way to it.
+ * itself. It ends when the time is up, or as lost when the target dies, is out of sight or has no way to it. Where that
+ * spot is in a home the follower would trespass in (Homes.trespassAt, no trespassing by mistake), it goes to that home's
+ * doorstep instead, and ends there saying why (`keptOut`).
  */
 function following(ctx: ToolContext, target: AgentBody, seconds: number): ToolResult {
   const start = ctx.world.t;
   let leg: Extract<Activity, { kind: 'walk' }> | null = null;
   let nextPlan = start;
   let lost = false;
+  let door: { at: XY; whose: string } | null = null;
+  let atDoor = false;
   const stopped = `You stopped following ${target.name}.`;
   const activity: Activity = {
     kind: 'timed', untilT: start + seconds, label: `following ${target.name}`, anim: 'idle',
@@ -214,7 +219,11 @@ function following(ctx: ToolContext, target: AgentBody, seconds: number): ToolRe
       if (w.t >= nextPlan - EPS) {
         nextPlan = w.t + FOLLOW.replanSeconds;
         const spot = behind(them);
-        const way = dist2(a.pos, spot) < 0.5 ? null : wayTo(ctx, spot, 0.5);
+        let way = dist2(a.pos, spot) < 0.5 ? null : wayTo(ctx, spot, 0.5);
+        if (way && 'message' in way) { lost = true; return; }
+        const end = way ? way.points[way.points.length - 1] : spot;       // where the leg ends, as a walk's doorstep goes by
+        door = ctx.sys.homes?.trespassAt(w, a, end) ? doorstepOf(ctx, end) : null;
+        if (door) way = dist2(a.pos, door.at) < 0.5 ? null : wayTo(ctx, door.at, 0.5);
         if (way && 'message' in way) { lost = true; return; }
         leg = way ? { kind: 'walk', path: way, idx: 1, run: false, goal: them.name, then: null, plannedAt: w.blockChanges } : null;
       }
@@ -223,13 +232,14 @@ function following(ctx: ToolContext, target: AgentBody, seconds: number): ToolRe
         if (r.blocked) nextPlan = w.t + dt;                         // a block in the way: a new walk round it at the next step
         if (r.done || r.blocked) leg = null;
       }
+      if (!leg && door && dist2(a.pos, door.at) <= 1) atDoor = true;
       if (!leg) face(a, them.pos);
     },
-    endWhen: () => lost,
-    finish: () => (lost ? `You lost sight of ${target.name}.` : stopped),
+    endWhen: () => lost || atDoor,
+    finish: () => (atDoor && door ? keptOut(door.whose) : lost ? `You lost sight of ${target.name}.` : stopped),
     cut: () => ({ ok: true, message: stopped }),
   };
-  return { ok: true, message: `You start following ${target.name}.`, activity, finish: (outcome) => ({ ok: !lost, message: outcome ?? stopped }) };
+  return { ok: true, message: `You start following ${target.name}.`, activity, finish: (outcome) => ({ ok: !lost && !atDoor, message: outcome ?? stopped }) };
 }
 
 function follow(ctx: ToolContext, args: Record<string, unknown>): ToolResult {

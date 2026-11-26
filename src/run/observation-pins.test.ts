@@ -41,9 +41,10 @@ import { RunStore } from './store';
 // Final fix round FX1 (R-OF6; whole-branch review tools I1, M1): PEOPLE says 'Heard/talked N times' and 'Last heard (…)', and a home's place is named without 'the' ('near home 2'); the same 366 turns; re-pinned by command on a clean copy; intended text only.
 // Merge M4 (R-OF6; lane A's final fix round FX1 into Task PV): observations carry both changes' words (FX1's PEOPLE wording and 'near home 2', PV's paths, door sides and height); the same 366 turns; re-pinned by command on the merged code; with the run's rules not passed to the observation it is lane A's pin (590565f); intended text only.
 // Wider gap (2026-11-22 run, the owner's photo): standing agents keep 0.7 m apart, not 0.4, so the Demo explorers stand a little farther from each other and what they see moves; the same 366 turns; with the gap put back at 0.4 it is the parent's pin (checked on 11c61b3); re-pinned by command (task-TR-scripts newpins.ts).
+// No trespassing by mistake (2026-11-26, the owner): a walk that would end in another agent's home while nobody who lives there is in stops at its door, so the Demo agents decide differently: 350 turns (was 366); with the door stop switched off it is the parent's pin (checked against f5a00ba); re-pinned by command (task-TR-scripts newpins.ts).
 const BIG_RUN = {
-  decisions: 366,
-  observations: '320e2e32969550fb2dce8eb4d9017a5d7297b879170bb8f0c025a70c3362b3f0',
+  decisions: 350,
+  observations: '56b7eb3daa94a9f426ed433e2665da90c7f5b01bfab077dba523f76c0c32f787',
 };
 
 let root: string;

@@ -159,7 +159,7 @@ describe("a decision's actions on the island (Ruling LN: wrong args are reported
 
   it('reports an unknown parameter and does not run that call; the others still run', () => {
     const lines = run('{"thought":"","actions":[{"tool":"go_to","args":"{\\"place\\":\\"big rock\\"}"},{"tool":"look_around","args":"{}"}]}');
-    expect(lines[0]).toBe('go_to: unknown parameter "place" (it takes: target, run?).');
+    expect(lines[0]).toBe('go_to: unknown parameter "place" (it takes: target, run?, enter?).');
     expect(lines[1]).toMatch(/^look_around: /);
     expect(rig.q.current).toBeNull();
     expect(run('{"thought":"","actions":[{"tool":"drink","args":"{\\"sourc\\":\\"well\\"}"}]}')).toEqual(['drink: unknown parameter "sourc" (it takes: source?).']);
@@ -168,11 +168,11 @@ describe("a decision's actions on the island (Ruling LN: wrong args are reported
 
   it('reports args that are not a JSON object and does not run that call; the others still run', () => {
     const lines = run('{"thought":"","actions":[{"tool":"go_to","args":"big rock"},{"tool":"look_around","args":"{}"}]}');
-    expect(lines[0]).toBe('go_to: its args must be a JSON object, like {"target": "..."} (it takes: target, run?).');
+    expect(lines[0]).toBe('go_to: its args must be a JSON object, like {"target": "..."} (it takes: target, run?, enter?).');
     expect(lines[1]).toMatch(/^look_around: /);
     expect(rig.q.current).toBeNull();
     expect(rig.events.find((e) => e.type === 'action' && e.tool === 'go_to'))
-      .toMatchObject({ ok: false, message: 'its args must be a JSON object, like {"target": "..."} (it takes: target, run?).' });
+      .toMatchObject({ ok: false, message: 'its args must be a JSON object, like {"target": "..."} (it takes: target, run?, enter?).' });
   });
 
   it('refuses a call whose params were written beside args, saying where they go; the others still run (Ruling LS)', () => {

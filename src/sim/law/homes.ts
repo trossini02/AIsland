@@ -268,6 +268,22 @@ export class Homes {
     });
   }
 
+  /** Whether `agent` may come into `home` now as a guest (P9): someone who lives there is in, or it is invited. */
+  private welcomes(w: World, home: Home, agent: AgentId): boolean {
+    return this.hostIn(w, home) || this.isInvited(home.id, agent, w.t);
+  }
+
+  /**
+   * The home `agent` would trespass in by coming to `p` now (P9, `step`'s rule): another agent's home whose inside holds
+   * `p`, that it doesn't live in and isn't in already, with nobody who lives there in, uninvited and not its guest; else
+   * null. A walk stops at its doorstep instead (the owner, 2026-11-26: no trespassing by mistake) unless sent in on purpose.
+   */
+  trespassAt(w: World, agent: AgentBody, p: XY): Home | null {
+    const home = this.homeAt(p);
+    if (!home || home.owner === null || this.livesIn(home.owner, agent.id) || this.homeAt(agent.pos)?.id === home.id) return null;
+    return this.welcomes(w, home, agent.id) || this.isGuest(home.id, agent.id) ? null : home;
+  }
+
   /**
    * Trespass, once per tick (Task 3.8, P9), for each living, awake agent inside another agent's home (`homeAt`: not the
    * doorway) that it doesn't live in (Task 7.7):
@@ -296,7 +312,7 @@ export class Homes {
       if (was === undefined || !home) continue;
       if (home.owner === null || this.livesIn(home.owner, a.id)) continue;
       const key = `${a.id}|${home.id}`;
-      if (this.hostIn(w, home) || this.isInvited(home.id, a.id, t)) this.guests.add(key);
+      if (this.welcomes(w, home, a.id)) this.guests.add(key);
       const told = this.told[key];
       if (told !== undefined && !this.stayedAfterAsked(key) && t >= told + LEAVE_GRACE - EPS) {
         this.lastTrespass[key] = t;

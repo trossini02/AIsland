@@ -20,7 +20,8 @@ const nowName = (name: string): string => FORMER_TOOLS[name]?.renamedTo ?? name;
 /**
  * Stage 3's planned shape changes (Ruling OK, at the lane merge), each named: take_out became take_from, put_in's
  * `container` became `chest` (Task 3.7), and pick_up, drop, give, put_in and take_from gained an optional `count`
- * (Tasks 3.6, 3.7). Anything else that changes shape fails.
+ * (Tasks 3.6, 3.7); and go_to gained an optional `enter` (the owner, 2026-11-26: no trespassing by mistake, going in on
+ * purpose). Anything else that changes shape fails.
  */
 const STAGE3_SHAPES: Record<string, BaselineTool> = {
   pick_up: { name: 'pick_up', kind: 'activity', params: ['item', 'count'], required: ['item'] },
@@ -28,6 +29,7 @@ const STAGE3_SHAPES: Record<string, BaselineTool> = {
   give: { name: 'give', kind: 'activity', params: ['item', 'to', 'count'], required: ['item', 'to'] },
   put_in: { name: 'put_in', kind: 'activity', params: ['chest', 'item', 'count'], required: ['chest', 'item'] },
   take_out: { name: 'take_from', kind: 'activity', params: ['chest', 'item', 'count'], required: ['chest', 'item'] },
+  go_to: { name: 'go_to', kind: 'activity', params: ['target', 'run', 'enter'], required: ['target'] },
 };
 
 describe('tool text (Task 4.12)', () => {
@@ -53,6 +55,9 @@ describe('tool text (Task 4.12)', () => {
     // in build, dig and mine, and "(yours where you live)" in arrange's, paid for by shorter words that keep every fact).
     // Since Task TR the all-on run is on a version-3 island, whose build and smash lines name no running track: 19,244
     // (71.8%; 19,285 with the track words of a version 1 or 2 run), against a bound of 19,287.36, so 43 characters to spare.
+    // No trespassing by mistake (2026-11-26): go_to's `enter` ("Go in though nobody who lives there is in: trespassing.") is
+    // paid for by "Faster." for "Run, not walk: faster." and "You swim and climb" for "You swim through water and climb":
+    // 19,286, 1 character to spare.
     expect(chars).toBeLessThanOrEqual(0.72 * before);
   });
 

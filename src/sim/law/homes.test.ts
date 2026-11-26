@@ -21,7 +21,7 @@ import { grab } from '../tools/hands';
 import { ALL_TOOLS, toolsFor } from '../tools/index';
 import { RecordBook, executeCall, type ToolContext } from '../tools/registry';
 import { stepUntilIdle } from '../tools/testkit';
-import { World } from '../world';
+import { REACH, World } from '../world';
 import { generateWorld, homeStarts } from '../worldgen';
 import { BIG } from '../worldgen/bigLayout';
 import { CrimeBook, ownerOfCell } from './crimes';
@@ -495,6 +495,7 @@ describe('chests', () => {
     const s = setup();
     const chest = s.chestOf(2);
     s.at(s.red, { x: chest.pos.x, y: homeRect(2).y1 + 0.5 });      // just behind the south wall, within 2 m of the chest
+    s.call(s.blue, 'invite_home', { agent: 'Red' });                // invited: going in is no trespass, so the walk goes in
     const shell = s.hold(s.red, 'shell');
     const q = new ActionQueue();
     q.accept(s.ctx(s.red), [{ tool: 'put_in', args: { item: shell.id, chest: chest.id } }], ALL_TOOLS);
@@ -1234,5 +1235,100 @@ describe('trespass means going in while the owner is out (Task 3.8, P9)', () => 
     }
     expect(s.crimesOf()).toEqual([]);
     expect(s.homes.homeAt(s.red.pos)).toBeNull();
+  });
+
+  // The owner (2026-11-26, a study of 169 crimes: 79 of 93 trespasses were by mistake, mostly `go_to home 3` to look for its
+  // owner): no walk goes into someone else's home where going in would be trespassing; it stops on the doorstep and says
+  // why. go_to's `enter` still goes in on purpose.
+  const DOOR = (who: string) => `You're at ${who}'s door. Nobody who lives there is in, so going in would be trespassing.`;
+  /** `who` carries out `calls` through an action queue, the homes stepped after each tick as the controller does; `tick` runs first each tick. */
+  const carryOut = (s: ReturnType<typeof fullSetup>, who: AgentBody, calls: { tool: string; args: Record<string, unknown> }[], tick?: (t: number) => void): string[] => {
+    const q = new ActionQueue();
+    const out = q.accept(s.ctx(who), calls, ALL_TOOLS);
+    for (let t = 0; t < 90 && (q.current || q.pending.length); t += 0.1) {
+      tick?.(t);
+      out.push(...q.step(s.ctx(who), 0.1, ALL_TOOLS));
+      s.step(0.1);
+    }
+    return out;
+  };
+  /** On home `slot`'s doorstep: outside it, beyond the door's opening distance. */
+  const onDoorstep = (s: ReturnType<typeof fullSetup>, a: AgentBody, slot: number) => {
+    expect(s.homes.homeAt(a.pos)).toBeNull();
+    expect(dist2(a.pos, s.door(slot).pos)).toBeGreaterThan(DOOR_OPEN_M);
+    expect(dist2(a.pos, s.door(slot).pos)).toBeLessThan(3);
+  };
+
+  it("go_to a neighbour's home while nobody who lives there is in stops at its door, says so, and is no trespass", { timeout: 30_000 }, () => {
+    const s = fullSetup();
+    expect(carryOut(s, s.red, [{ tool: 'go_to', args: { target: 'home 3' } }])).toEqual([`go_to: ${DOOR('Green')}`]);
+    expect(s.crimesOf()).toEqual([]);
+    onDoorstep(s, s.red, 3);
+  });
+
+  it('with someone who lives there in, go_to goes in, a visit as before', { timeout: 30_000 }, () => {
+    const s = fullSetup();
+    s.at(s.green, s.fromDoor(3, 3));
+    s.step(0.2);
+    expect(carryOut(s, s.red, [{ tool: 'go_to', args: { target: 'home 3' } }])).toEqual(['go_to: You arrived at home 3.']);
+    expect(s.homes.homeAt(s.red.pos)?.slot).toBe(3);
+    expect(s.crimesOf()).toEqual([]);
+  });
+
+  it('go_to with enter goes in on purpose and is trespassing; a hand action inside then stays inside', { timeout: 30_000 }, () => {
+    const s = fullSetup();
+    expect(carryOut(s, s.red, [{ tool: 'go_to', args: { target: 'home 3', enter: true } }])).toEqual(['go_to: You arrived at home 3.']);
+    expect(s.homes.homeAt(s.red.pos)?.slot).toBe(3);
+    expect(s.crimesOf()).toMatchObject([{ kind: 'trespassing', offender: 'agent-1', victim: 'agent-3' }]);
+    const spot = [s.fromDoor(3, 1.5), s.fromDoor(3, 3.5)].sort((a, b) => dist2(b, s.red.pos) - dist2(a, s.red.pos))[0];
+    const shell = s.world.addItem('shell', { ...spot, h: s.world.grid.standH(spot.x, spot.y) });
+    expect(dist2(s.red.pos, shell.pos)).toBeGreaterThan(REACH);
+    expect(carryOut(s, s.red, [{ tool: 'pick_up', args: { item: shell.id } }])).toEqual([
+      `pick_up: You reached the shell (${shell.id}).`, `pick_up: You picked up the shell (${shell.id}). It belongs to Green.`,
+    ]);
+    expect(s.homes.homeAt(s.red.pos)?.slot).toBe(3);
+  });
+
+  it('a resident who leaves while the walker is on its way: the walker stops at the door', { timeout: 30_000 }, () => {
+    const s = fullSetup();
+    s.at(s.green, s.fromDoor(3, 3));
+    s.step(0.2);
+    const out = carryOut(s, s.red, [{ tool: 'go_to', args: { target: 'Green' } }], (t) => { if (Math.abs(t - 1) < 0.05) s.at(s.green, s.away); });
+    expect(out).toEqual([`go_to: ${DOOR('Green')}`]);
+    expect(s.crimesOf()).toEqual([]);
+    onDoorstep(s, s.red, 3);
+  });
+
+  it("follow: one who goes into a home where the follower would trespass is followed to its door, not in", { timeout: 30_000 }, () => {
+    const s = fullSetup();
+    s.call(s.green, 'invite_home', { agent: 'Blue' });                 // Blue may go in; Red may not
+    s.at(s.blue, s.fromDoor(3, 1.5));
+    s.blue.facing = (s.door(3).state.side === 'north' ? 0 : s.door(3).state.side === 'south' ? 180 : s.door(3).state.side === 'west' ? 270 : 90);
+    expect(s.homes.homeAt(s.fromDoor(3, 3.5))?.slot).toBe(3);           // the spot behind Blue, facing its door, is inside
+    s.at(s.red, s.fromDoor(3, -4));
+    s.step(0.2);
+    expect(carryOut(s, s.red, [{ tool: 'follow', args: { agent: 'Blue', seconds: 30 } }])).toEqual([`follow: ${DOOR('Green')}`]);
+    expect(s.crimesOf()).toEqual([]);
+    onDoorstep(s, s.red, 3);
+  });
+
+  it("a hand action whose thing lies inside a neighbour's empty home stops at the door: no trespass, no theft", { timeout: 30_000 }, () => {
+    const s = fullSetup();
+    const spot = s.fromDoor(3, 2.5);
+    const shell = s.world.addItem('shell', { ...spot, h: s.world.grid.standH(spot.x, spot.y) });
+    expect(carryOut(s, s.red, [{ tool: 'pick_up', args: { item: shell.id } }])).toEqual([`pick_up: ${DOOR('Green')}`]);
+    expect(shell.heldBy).toBeNull();
+    expect(s.crimesOf()).toEqual([]);
+    onDoorstep(s, s.red, 3);
+  });
+
+  it('its own home, and a home it is invited to, it walks into as before', { timeout: 30_000 }, () => {
+    const s = fullSetup();
+    expect(carryOut(s, s.red, [{ tool: 'go_to', args: { target: 'home 1' } }])).toEqual(['go_to: You arrived at home 1.']);
+    expect(s.homes.homeAt(s.red.pos)?.slot).toBe(1);
+    s.call(s.green, 'invite_home', { agent: 'Red' });
+    expect(carryOut(s, s.red, [{ tool: 'go_to', args: { target: 'home 3' } }])).toEqual(['go_to: You arrived at home 3.']);
+    expect(s.homes.homeAt(s.red.pos)?.slot).toBe(3);
+    expect(s.crimesOf()).toEqual([]);
   });
 });

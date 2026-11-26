@@ -3,7 +3,7 @@ import type { ToolCall } from '../shared/agentTypes';
 import type { AgentId } from '../shared/config';
 import type { AgentBody } from '../shared/entities';
 import type { AnimState, WorkKind } from '../shared/events';
-import { bearingDeg, type Pos } from '../shared/geometry';
+import { bearingDeg, type Pos, type XY } from '../shared/geometry';
 import { navCellAt, type MoveMode, type PathResult } from './nav';
 import { CELL } from './voxels';
 import { anyEnabledVitalZero, hurt } from './vitals';
@@ -26,6 +26,11 @@ export type Activity =
   | {
       kind: 'walk'; path: PathResult; idx: number; run: boolean; goal: string; then: ToolCall | null; plannedAt?: number;
       guard?: { cell: number; since: number }; thenAnyway?: boolean;
+      /**
+       * The doorstep of another agent's home the walk ends in (hands.ts `doorstepFor`): the action queue sends the walk
+       * there instead while going in would be trespassing (no trespassing by mistake), `kept` from then on.
+       */
+      doorstep?: { at: XY; whose: string; kept?: boolean };
     }
   | { kind: 'jump'; startedT: number }
   | { kind: 'wait'; untilT: number }

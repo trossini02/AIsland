@@ -50,6 +50,8 @@ export const keepGoing = (b: Busy): string => `You keep ${b.what}${b.left === nu
 export const notKept = (b: Busy): string => `You didn't keep ${b.what}: a later action stopped it.`;
 /** What `stop` says with nothing under way (Ruling FX). */
 export const STILL_ALREADY = "You're already standing still.";
+/** What a walk or a follow kept out of another agent's home says on its doorstep (`whose`: "Green's"). */
+export const keptOut = (whose: string): string => `You're at ${whose} door. Nobody who lives there is in, so going in would be trespassing.`;
 
 /** True while a hit without health has the agent knocked down (Task 3.4). */
 export function isStunned(w: World, a: AgentBody): boolean {
@@ -86,6 +88,24 @@ function reroute(ctx: ToolContext, act: Extract<Activity, { kind: 'walk' }>): bo
   act.guard = { cell: here, since: act.plannedAt ?? 0 };
   act.plannedAt = world.blockChanges;
   return true;
+}
+
+/**
+ * No trespassing by mistake (the owner, 2026-11-26: 79 of 93 trespasses were): a walk that ends in another agent's home
+ * (`doorstep`) goes to that home's doorstep instead once going in would be trespassing (Homes.trespassAt), checked each
+ * step, since whoever lives there may go out meanwhile. What it was for (a hand action's `then`) is dropped, and it ends
+ * saying why (`keptOut`). go_to's `enter` makes a walk with no doorstep.
+ */
+function keepOut(ctx: ToolContext, act: Extract<Activity, { kind: 'walk' }>): void {
+  const { world, agent } = ctx;
+  const step = act.doorstep;
+  if (!step || step.kept || !ctx.sys.homes?.trespassAt(world, agent, endOf(act.path))) return;
+  step.kept = true;
+  act.then = null;
+  act.goal = `${step.whose} door`;
+  const way = ctx.nav.findPath(agent.pos, step.at, ctx.sys.police?.cellOf(agent.id) ?? undefined);
+  if (way) Object.assign(act, { path: way, idx: 1, guard: undefined, plannedAt: world.blockChanges });
+  else act.idx = act.path.points.length;                            // no way to the door: it stops where it is
 }
 
 /**
@@ -186,6 +206,7 @@ export class ActionQueue {
     }
     this.drain(ctx, tools, lines);
     this.rescue(ctx, lines);
+    if (this.current?.kind === 'walk') keepOut(ctx, this.current);
     this.watch(ctx);
     const r = stepAgent(ctx.world, ctx.agent, this.current, dt);
     if (r.note) lines.push(r.note);
@@ -202,7 +223,8 @@ export class ActionQueue {
     if (this.current && this.running && r.done) {
       const act = this.current;
       const run = this.running;
-      const fin = this.inTurn(ctx, run.call, () => run.result.finish?.(r.outcome)) ?? { ok: act.kind !== 'walk' || act.path.reached, message: r.outcome ?? '' };
+      const fin = act.kind === 'walk' && act.doorstep?.kept ? { ok: false, message: keptOut(act.doorstep.whose), arrived: true as const }
+        : this.inTurn(ctx, run.call, () => run.result.finish?.(r.outcome)) ?? { ok: act.kind !== 'walk' || act.path.reached, message: r.outcome ?? '' };
       this.current = null;
       this.running = null;
       if (act.kind === 'walk' && this.progress) this.progress.ended = true;   // its pass and stuck clock end with it (review C-2)

@@ -590,7 +590,9 @@ test("a Demo run's replay plays the strikes, gestures and lifts saved in each wi
       seen.some((s) => !s.span.skipped && s.savedBeforeEnd.strike + s.savedBeforeEnd.gesture > 0),
       'a fight or a gesture is played in a window with no skipped night',
     ).toBe(true);
-    expect(seen.some((s) => s.held['agent-1'].length > 0), 'agent-1 is drawn holding something').toBe(true);
+    // So the held-items check above is never vacuous: someone is drawn holding something (since walks stop at an empty
+    // neighbour's door, the Demo's agent-1 no longer carries anything in these windows; agents 2 and 3 do).
+    expect(seen.some((s) => Object.values(s.held).some((h) => h.length > 0)), 'an agent is drawn holding something').toBe(true);
     expect(errors, 'no error line').toEqual([]);
   } finally {
     await app.close();
