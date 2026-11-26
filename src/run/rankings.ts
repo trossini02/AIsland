@@ -3,6 +3,7 @@ import path from 'node:path';
 import type { BlindRanking } from '../shared/behaviour';
 import type { AgentId } from '../shared/config';
 import { redactedError } from '../shared/redact';
+import { renameRetrying } from './atomic';
 
 /**
  * The owner's blind rankings (spec §15.2): one file in the runs folder, `{ rankings, revealed }`. `rankings` holds one
@@ -59,7 +60,7 @@ function writeFile(root: string, saved: Saved, damaged: boolean): void {
     console.error('The damaged blind rankings were kept as:', kept);
   }
   fs.writeFileSync(`${file}.tmp`, JSON.stringify(saved, null, 2), 'utf8');
-  fs.renameSync(`${file}.tmp`, file);
+  renameRetrying(`${file}.tmp`, file);
 }
 
 /** Every saved ranking; none when there is no file or it can't be read (logged). */

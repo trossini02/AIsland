@@ -14,9 +14,9 @@ function read(file: string): Ledger {
 }
 
 /** ok means what was already spent today (UTC) plus this run's limit stays within the daily cap. */
-export function checkBudget(file: string, dateUtc: string, limitUsd: number): { ok: boolean; spentToday: number } {
+export function checkBudget(file: string, dateUtc: string, limitUsd: number, capUsd = DAILY_CAP_USD): { ok: boolean; spentToday: number } {
   const spentToday = read(file)[dateUtc] ?? 0;
-  return { ok: spentToday + limitUsd <= DAILY_CAP_USD + EPS, spentToday };
+  return { ok: spentToday + limitUsd <= capUsd + EPS, spentToday };
 }
 
 export function addSpend(file: string, dateUtc: string, usd: number): void {

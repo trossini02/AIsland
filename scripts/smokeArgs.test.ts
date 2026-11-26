@@ -37,7 +37,9 @@ describe('smoke arguments', () => {
 
   it('refuses lists of different lengths, bad providers and too many agents', () => {
     expect(() => opts('--providers ollama,ollama,ollama --models a,b')).toThrow(/one per agent/);
-    expect(() => opts('--providers anthropic --models a')).toThrow(/ollama or openrouter/);
+    expect(() => opts('--providers openai --models a')).toThrow(/ollama, openrouter or anthropic/);
+    expect(opts('--providers anthropic --models claude-haiku-5-5 --limit 1').agents[0].provider).toBe('anthropic');
+    expect(() => opts('--providers anthropic --models claude-haiku-5-5')).toThrow(/--limit/);
     expect(() => opts('--providers ollama --models a,b,c,d,e,f,g,h,i,j,k')).toThrow(/1 to 10/);   // the app's cap (Task 3.11)
     expect(() => opts('--providers ollama --models a, --minutes 1')).toThrow(/empty/);
     expect(() => opts('--provider ollama')).toThrow(/--model/);
@@ -220,6 +222,26 @@ describe('smoke flags for Stage 7 (Ruling BC)', () => {
     ]);
     expect(opts(base).messages).toEqual([]);
     expect(argv('--message', '0.5:agent-1:hi').messages[0].atSeconds).toBe(0.5);
+  });
+
+  it('reads --prompt <all|agent-n>:<text>, repeatable, a later one winning, into each agent\'s prompt', () => {
+    const o = argv('--prompt', 'all:You only care about coins.', '--prompt', 'agent-2:You keep the peace: here, always.');
+    expect(o.prompts).toEqual({ 0: 'You only care about coins.', 1: 'You keep the peace: here, always.', 2: 'You only care about coins.' });
+    expect(smokeRunConfig(o).agents.map((a) => a.prompt)).toEqual(['You only care about coins.', 'You keep the peace: here, always.', 'You only care about coins.']);
+    expect(smokeRunConfig(opts(base)).agents.every((a) => a.prompt === '')).toBe(true);
+    expect(() => argv('--prompt', 'agent-9:hi')).toThrow(/--prompt: agent-9 is not one of the 3 agents/);
+    expect(() => argv('--prompt', 'agent-1:')).toThrow(/--prompt takes/);
+  });
+
+  it('reads --seed into the run seed only, and --daily-cap', () => {
+    const cfg = smokeRunConfig(argv('--seed', '7'));
+    expect(cfg.runSeed).toBe(7);
+    expect(cfg.world.seed).toBe(1);
+    expect(smokeRunConfig(opts(base)).runSeed).toBeUndefined();
+    expect(() => argv('--seed', '1.5')).toThrow(/--seed must be a whole number/);
+    expect(argv('--daily-cap', '15').dailyCap).toBe(15);
+    expect(opts(base).dailyCap).toBeNull();
+    expect(() => argv('--daily-cap', '0')).toThrow(/--daily-cap must be a positive number/);
   });
 
   it('refuses a malformed --message with a clear reason', () => {

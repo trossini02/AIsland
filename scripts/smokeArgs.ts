@@ -4,7 +4,7 @@ import {
 } from '../src/shared/config';
 import { LOCKED_TOOLS, TOOL_CATALOGUE } from '../src/shared/toolCatalogue';
 
-export type SmokeProvider = 'ollama' | 'openrouter';
+export type SmokeProvider = 'ollama' | 'openrouter' | 'anthropic';
 export interface SmokeAgent { provider: SmokeProvider; model: string }
 export interface SmokeOptions {
   agents: SmokeAgent[];
@@ -40,6 +40,12 @@ export interface SmokeOptions {
   messages: ScheduledMessage[];
   /** Smarter agents (Task 8.0h) with the parts ticked; null: off, as in every preset. */
   smarter: SmarterConfig | null;
+  /** Each slot's personal prompt (0 = agent-1); a slot not named keeps none. */
+  prompts: Record<number, string>;
+  /** The run seed (chance events, turn order); null: the island seed, as before. The island itself stays seed 1. */
+  seed: number | null;
+  /** The daily spending cap for paid runs (default DAILY_CAP_USD). */
+  dailyCap: number | null;
 }
 export interface ScheduledMessage { atSeconds: number; to: AgentId | 'all'; text: string }
 
@@ -58,8 +64,8 @@ export function parseArgs(argv: string[]): Record<string, string> {
     const name = a.slice(2);
     if (next === undefined || next.startsWith('--')) out[name] = 'true';
     else {
-      // --message is the one repeatable flag: the values are kept, one per line.
-      out[name] = name === 'message' && name in out ? `${out[name]}\n${next}` : next;
+      // --message and --prompt are the repeatable flags: the values are kept, one per line.
+      out[name] = (name === 'message' || name === 'prompt') && name in out ? `${out[name]}\n${next}` : next;
       i++;
     }
   }
@@ -73,7 +79,7 @@ export function parseSmokeOptions(args: Record<string, string>): SmokeOptions {
   const providers = list(args.providers ?? args.provider) ?? fail('--provider (or --providers a,b) is required.');
   const models = list(args.models ?? args.model) ?? fail('--model (or --models x,y) is required.');
   if ([...providers, ...models].some((x) => x === '' || x === 'true')) fail('A provider or model name is empty.');
-  for (const p of providers) if (p !== 'ollama' && p !== 'openrouter') fail(`Providers must be ollama or openrouter, not "${p}".`);
+  for (const p of providers) if (p !== 'ollama' && p !== 'openrouter' && p !== 'anthropic') fail(`Providers must be ollama, openrouter or anthropic, not "${p}".`);
 
   const count = args.agents !== undefined ? Number(args.agents) : Math.max(providers.length, models.length);
   if (!Number.isInteger(count) || count < 1 || count > AGENT_LIMIT) fail(`There must be 1 to ${AGENT_LIMIT} agents.`);
@@ -95,7 +101,7 @@ export function parseSmokeOptions(args: Record<string, string>): SmokeOptions {
   }
 
   let limit: number | null = args.limit === undefined ? null : Number(args.limit);
-  const paid = agents.some((a) => a.provider === 'openrouter');
+  const paid = agents.some((a) => a.provider !== 'ollama');
   if (paid && (limit === null || !Number.isFinite(limit) || limit <= 0)) fail('Paid runs need --limit <usd>.');
   if (!paid && limit !== null && !(limit > 0)) limit = null;
 
@@ -114,6 +120,7 @@ export function parseSmokeOptions(args: Record<string, string>): SmokeOptions {
     money: flag(args.money), relationships: flag(args.relationships), prayers: flag(args.prayers),
     sex: parseSex(args.sex, count), powers: parsePowers(args.powers, count), legal: parseLegal(args.legal),
     toolsOff: parseToolsOff(args['tools-off']), messages: parseMessages(args.message, count), smarter: parseSmarter(args.smarter),
+    prompts: parsePrompts(args.prompt, count), seed: parseWhole('--seed', args.seed), dailyCap: parsePositive('--daily-cap', args['daily-cap']),
   };
   if (o.police !== null && o.legal.length === 4) fail('--legal: a police run needs at least one act illegal.');
   return o;
@@ -214,6 +221,34 @@ function parseMessages(v: string | undefined, count: number): ScheduledMessage[]
   });
 }
 
+/** `--prompt <all|agent-n>:<text>`, repeatable; a later one for the same agent wins. */
+function parsePrompts(v: string | undefined, count: number): Record<number, string> {
+  const out: Record<number, string> = {};
+  if (v === undefined) return out;
+  for (const raw of v.split('\n')) {
+    const m = /^(all|agent-\d+):([\s\S]*)$/.exec(raw);
+    if (!m || m[2].trim() === '') fail('--prompt takes <all|agent-n>:<text>, for example agent-2:You only care about coins.');
+    const slots = m![1] === 'all' ? [...Array(count).keys()] : [Number(m![1].slice(6)) - 1];
+    if (!(slots[0] >= 0 && slots[0] < count)) fail(`--prompt: ${m![1]} is not one of the ${count} agents.`);
+    for (const slot of slots) out[slot] = m![2].trim();
+  }
+  return out;
+}
+
+function parseWhole(name: string, v: string | undefined): number | null {
+  if (v === undefined) return null;
+  const n = Number(v);
+  if (!Number.isInteger(n) || n < 0) fail(`${name} must be a whole number of 0 or more.`);
+  return n;
+}
+
+function parsePositive(name: string, v: string | undefined): number | null {
+  if (v === undefined) return null;
+  const n = Number(v);
+  if (!(n > 0) || !Number.isFinite(n)) fail(`${name} must be a positive number.`);
+  return n;
+}
+
 /** Removes and returns the pending messages due at island second `t`, earliest first. */
 export function takeDueMessages(pending: ScheduledMessage[], t: number): ScheduledMessage[] {
   const due = pending.filter((m) => m.atSeconds <= t).sort((a, b) => a.atSeconds - b.atSeconds);
@@ -277,8 +312,9 @@ export function smokeRunConfig(o: SmokeOptions): RunConfig {
       smarter: o.smarter ?? { ...SMARTER_OFF },
     },
     agents: o.agents.map((a, i) => ({
-      ...defaultAgent(i as SlotIndex, a.provider, a.model), sex: o.sex[i] ?? 'none', powers: o.powers[i] ?? [],
+      ...defaultAgent(i as SlotIndex, a.provider, a.model), sex: o.sex[i] ?? 'none', powers: o.powers[i] ?? [], prompt: o.prompts[i] ?? '',
     })),
+    ...(o.seed === null ? {} : { runSeed: o.seed }),
     resetEveryHours: o.resetEveryHours,
     dayLengthMinutes: o.dayMinutes,
     paceSeconds: o.paceSeconds ?? base.paceSeconds,

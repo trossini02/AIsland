@@ -15,14 +15,19 @@
  * the environment and is never printed.
  */
 import path from 'node:path';
+import { setDefaultAutoSelectFamilyAttemptTimeout } from 'node:net';
 import { OllamaProvider } from '../src/agents/providers/ollama';
 import { OpenRouterProvider } from '../src/agents/providers/openrouter';
+import { AnthropicProvider } from '../src/agents/providers/anthropic';
 import type { Provider } from '../src/agents/providers/types';
 import { FastDriver, RunController } from '../src/run/controller';
 import { RunStore } from '../src/run/store';
 import type { RunEvent } from '../src/shared/events';
 import { DAILY_CAP_USD, checkBudget, recordThenStop, spendRecorder } from './ledger';
 import { lawSummary } from './smokeLaw';
+
+// Some networks take about 1 s to connect; Node gives up on each address after 0.25 s, so model calls failed at random.
+setDefaultAutoSelectFamilyAttemptTimeout(3000);
 import { smarterSummary } from './smokeSmarter';
 import { endOfDaySummary, tokenSummary } from './smokeTurns';
 import { type SmokeProvider, parseArgs, parseSmokeOptions, smokeRunConfig, takeDueMessages, unsentMessagesWarning } from './smokeArgs';
@@ -38,6 +43,11 @@ type Decision = Extract<RunEvent, { type: 'decision' }>;
 
 function makeProvider(id: SmokeProvider): Provider {
   if (id === 'ollama') return new OllamaProvider();
+  if (id === 'anthropic') {
+    const key = (process.env.ANTHROPIC_API_KEY ?? '').trim();
+    if (!key) fail('ANTHROPIC_API_KEY is empty in .env');
+    return new AnthropicProvider({ apiKey: key });
+  }
   const apiKey = (process.env.OPENROUTER_API_KEY ?? '').trim();
   if (!apiKey) fail('OPENROUTER_API_KEY is empty in .env');
   return new OpenRouterProvider({ apiKey });
@@ -47,7 +57,7 @@ async function main(): Promise<void> {
   const args = parseArgs(process.argv.slice(2));
   if (args['list-models']) {
     const id = (args.provider ?? args.providers ?? '').split(',')[0];
-    if (id !== 'ollama' && id !== 'openrouter') fail('Use --provider ollama or --provider openrouter.');
+    if (id !== 'ollama' && id !== 'openrouter' && id !== 'anthropic') fail('Use --provider ollama, openrouter or anthropic.');
     const needle = args['list-models'].toLowerCase();
     for (const m of (await makeProvider(id as SmokeProvider).listModels()).filter((x) => x.id.toLowerCase().includes(needle))) {
       console.log(`${m.id}  in=${m.price?.input ?? '?'} out=${m.price?.output ?? '?'} cache=${m.price?.cacheRead ?? '?'} per M`);
@@ -56,13 +66,14 @@ async function main(): Promise<void> {
   }
 
   const opts = parseSmokeOptions(args);               // a bad flag throws; main's catch prints the message
-  const paid = opts.agents.some((a) => a.provider === 'openrouter');
+  const paid = opts.agents.some((a) => a.provider !== 'ollama');
   const today = new Date().toISOString().slice(0, 10);
   if (paid) {
     const limit = opts.limit!;
-    const budget = checkBudget(LEDGER, today, limit);
+    const cap = opts.dailyCap ?? DAILY_CAP_USD;
+    const budget = checkBudget(LEDGER, today, limit, cap);
     if (!budget.ok) {
-      fail(`Refusing to start: $${budget.spentToday.toFixed(2)} already spent today (UTC) plus a limit of $${limit.toFixed(2)} would pass the $${DAILY_CAP_USD.toFixed(2)} daily cap.`);
+      fail(`Refusing to start: $${budget.spentToday.toFixed(2)} already spent today (UTC) plus a limit of $${limit.toFixed(2)} would pass the $${cap.toFixed(2)} daily cap.`);
     }
   }
 

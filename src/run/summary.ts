@@ -18,6 +18,7 @@ import { smarterCounts } from './smarterReport';
 import { RunStore } from './store';
 import { computeBehaviour } from './trackers';
 import { coinBalances, gini } from './trends';
+import { renameRetrying } from './atomic';
 
 export const SUMMARY_FILE = 'summary.json';
 
@@ -174,7 +175,7 @@ const appOf = (dir: string): string | null => readProvenance(dir)?.app.version ?
 function saveFile(dir: string, summary: RunSummary): void {
   const file = path.join(dir, SUMMARY_FILE);
   fs.writeFileSync(`${file}.tmp`, JSON.stringify(summary), 'utf8');
-  fs.renameSync(`${file}.tmp`, file);
+  renameRetrying(`${file}.tmp`, file);
 }
 
 /** Saves the run's summary.json and returns it. Its events must be flushed. */

@@ -1,7 +1,10 @@
 import { beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { ALL_TOOLS } from '../sim/tools';
 import { makeRig, type Rig } from '../sim/tools/testkit';
-import { decisionSchema, parseDecision } from './decision';
+import { decisionSchema, noteKey, parseDecision } from './decision';
+import { systemPromptFor } from './prompt';
+import { defaultAgent, defaultRunConfig, fullWorld } from '../shared/config';
+import { toolsFor } from '../sim/tools';
 
 const tools = ALL_TOOLS;
 
@@ -191,5 +194,30 @@ describe("a decision's actions on the island (Ruling LN: wrong args are reported
   it('runs a call whose args came as an object', () => {
     run('{"thought":"","actions":[{"tool":"go_to","args":{"target":"big rock"}}]}');
     expect(rig.q.current?.kind).toBe('walk');
+  });
+});
+
+describe('the reply\'s free-text field: "plan" for Claude models (reasoning_extraction refusals, 2026-11-25)', () => {
+  it('names it plan for Claude models on any provider, thought for every other model', () => {
+    expect(noteKey('claude-haiku-5-5')).toBe('plan');
+    expect(noteKey('anthropic/claude-haiku-5.5')).toBe('plan');
+    expect(noteKey('deepseek/deepseek-v4.1-flash')).toBe('thought');
+    expect(noteKey('qwen3.5:9b')).toBe('thought');
+  });
+
+  it('asks Claude for a plan in the schema and the prompt, and reads either word into the decision thought', () => {
+    const schema = decisionSchema(ALL_TOOLS, false, 'plan') as { properties: Record<string, unknown>; required: string[] };
+    expect(Object.keys(schema.properties)).toContain('plan');
+    expect(Object.keys(schema.properties)).not.toContain('thought');
+    expect(schema.required).toEqual(['plan', 'actions']);
+    expect((decisionSchema(ALL_TOOLS, false) as { required: string[] }).required).toEqual(['thought', 'actions']);
+    const run = defaultRunConfig(fullWorld(1));
+    const claude = { ...defaultAgent(0, 'anthropic', 'claude-haiku-5-5') };
+    const other = { ...defaultAgent(1, 'openrouter', 'deepseek/deepseek-v4.1-flash') };
+    expect(systemPromptFor(run, claude, toolsFor(run, claude.id))).toContain('{"plan": "..."');
+    expect(systemPromptFor(run, claude, toolsFor(run, claude.id))).not.toContain('"thought"');
+    expect(systemPromptFor(run, other, toolsFor(run, other.id))).toContain('{"thought": "..."');
+    expect(parseDecision('{"plan":"go fish","actions":[]}', false)).toMatchObject({ ok: true, decision: { thought: 'go fish' } });
+    expect(parseDecision('{"thought":"go fish","actions":[]}', false)).toMatchObject({ ok: true, decision: { thought: 'go fish' } });
   });
 });

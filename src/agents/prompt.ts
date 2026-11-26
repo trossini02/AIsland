@@ -7,6 +7,7 @@ import { MAX_ACTIONS } from '../sim/actionQueue';
 import { FUN_ACTS, needsOn, type NeedsOn } from '../sim/needs';
 import { POLICE_TEXT, lawsText, officerRoleText } from '../sim/law/laws';
 import { oneLine } from '../sim/observe';
+import { noteKey } from './decision';
 import type { ParamSpec, ToolDef } from '../sim/tools/registry';
 import { NOTEBOOK_TEXT, livesParagraph, type LivesFacts } from './lifeText';
 
@@ -134,7 +135,9 @@ export function toolManual(tools: ToolDef[]): string {
 export interface PromptLaw { enabled: boolean; officerName: string | null; isOfficer: boolean; illegal: Record<LawKind, boolean>; money: boolean }
 
 export interface PromptInput {
-  name: string; tools: ToolDef[]; askMood: boolean; personalPrompt: string; island: 'classic' | 'full' | 'big'; paceSeconds: number;
+  name: string; tools: ToolDef[]; askMood: boolean; personalPrompt: string;
+  /** The reply's free-text field (noteKey): "plan" for Claude models, else "thought". */
+  note?: 'thought' | 'plan'; island: 'classic' | 'full' | 'big'; paceSeconds: number;
   law: PromptLaw;
   /** The agent's sex (Task 7.7): Male or Female adds its sentence after the name, in every run (Ruling HI); none when left out. */
   sex?: Sex;
@@ -238,7 +241,7 @@ export function systemPrompt(p: PromptInput): string {
   // tool is on (Ruling GB): Classic, with no vitals, has none.
   const lasting = offers(p.tools)('sleep') ? 'do something that takes time, wait or sleep' : 'do something that takes time or wait';
   const example =
-    '{"thought": "...", ' +
+    `{"${p.note ?? 'thought'}": "...", ` +
     (p.askMood ? '"mood": {"word": "<one word>", "pleasant": <-5 to 5>, "strength": <1 to 5>}, ' : '') +
     '"actions": [{"tool": "tool_name", "args": "{\\"param_name\\": \\"value\\"}"}]}';
   const paragraphs = [
@@ -273,7 +276,7 @@ export function systemPromptFor(run: RunConfig, agent: AgentConfig, tools: ToolD
   return systemPrompt({
     name: agent.name, tools, askMood: run.askMood, personalPrompt: agent.prompt, island: run.world.island, paceSeconds: run.paceSeconds,
     law: lawFor(run, agent.id), sex: agent.sex, goal: goalParagraph(run), looks: looksOf(run, agent.id), needs: needsOn(run), home: homeFor(run, agent.id),
-    worldgenVersion: run.world.worldgenVersion,
+    worldgenVersion: run.world.worldgenVersion, note: noteKey(agent.model),
     lives: run.resetEveryHours === null ? null : {
       everyHours: run.resetEveryHours, dayLengthMinutes: run.dayLengthMinutes, life, keepsNotebook: agent.onReset === 'keep_notebook',
       islandKept: run.keepAcrossResets.islandChanges, belongingsKept: run.keepAcrossResets.belongings,

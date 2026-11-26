@@ -17,6 +17,12 @@ describe('paid ledger', () => {
     expect(checkBudget(file, '2026-11-09', 0.25)).toEqual({ ok: false, spentToday: 2.9 });
   });
 
+  it('takes a higher cap for one batch when given one', () => {
+    addSpend(file, '2026-11-09', 2.9);
+    expect(checkBudget(file, '2026-11-09', 2, 15)).toEqual({ ok: true, spentToday: 2.9 });
+    expect(checkBudget(file, '2026-11-09', 12.2, 15).ok).toBe(false);
+  });
+
   it('allows a run that fits under the cap', () => {
     addSpend(file, '2026-11-09', 2.7);
     expect(checkBudget(file, '2026-11-09', 0.25).ok).toBe(true);

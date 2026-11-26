@@ -3,7 +3,7 @@ import path from 'node:path';
 import { normalizeRunConfig, runSeedOf, withCurrentVersions, type AgentId, type RunConfig } from '../shared/config';
 import { RUN_FORMAT_VERSION, type EndReason, type Frame, type RunEvent, type RunMeta } from '../shared/events';
 import { SimClock } from '../sim/clock';
-import { writeFileAtomic } from './atomic';
+import { renameRetrying, writeFileAtomic } from './atomic';
 import { CALLS_FILE, CallPacker } from './calls';
 import { environment, freshProvenance, readProvenance, samplingRecords, writeProvenance, type AgentSampling } from './provenance';
 import type { CallLine } from '../shared/calls';
@@ -501,7 +501,7 @@ export class RunStore {
     const file = path.join(this.dir, 'meta.json');
     const tmp = `${file}.tmp`;
     fs.writeFileSync(tmp, JSON.stringify(meta, null, 2), { encoding: 'utf8', flush: durable });
-    fs.renameSync(tmp, file);
+    renameRetrying(tmp, file);                    // Windows can hold meta.json a moment (a run crashed on it, 2026-11-25)
   }
 
   private snapshotDir(): string { return path.join(this.dir, 'snapshots'); }
@@ -529,7 +529,7 @@ export class RunStore {
     const logBytes = fs.existsSync(log) ? fs.statSync(log).size : 0;
     const file = this.snapshotFile(Math.floor(s.t));
     fs.writeFileSync(`${file}.tmp`, JSON.stringify({ ...s, logBytes }), 'utf8');
-    fs.renameSync(`${file}.tmp`, file);
+    renameRetrying(`${file}.tmp`, file);
     const times = this.snapshotTimes();
     const latest = new Set(times.slice(-KEEP_LATEST));
     for (const t of times) {

@@ -1,4 +1,5 @@
 import { app, BrowserWindow, Menu, Notification, powerSaveBlocker, safeStorage, shell, ipcMain, type IpcMainInvokeEvent } from 'electron';
+import { setDefaultAutoSelectFamilyAttemptTimeout } from 'node:net';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { EXAMPLE_RUN_ID } from '../shared/example';
@@ -13,6 +14,9 @@ import { prayerNotifier } from './notify';
 import { loadOpenAIPrices, saveOpenAIPrices } from './prices';
 import { RunManager } from './runs';
 import { createTray, type AislandTray, type RunPhase } from './tray';
+
+// Some networks take about 1 s to connect; Node gives up on each address after 0.25 s, so model calls failed at random.
+setDefaultAutoSelectFamilyAttemptTimeout(3000);
 
 const env = readEnv(process.env, app.isPackaged);
 if (env.userData) app.setPath('userData', env.userData);

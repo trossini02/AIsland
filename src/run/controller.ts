@@ -1,6 +1,6 @@
 import { AgentMind, nextMessages, type MindState } from '../agents/mind';
 import { Notebook } from '../agents/notebook';
-import { decisionSchema } from '../agents/decision';
+import { decisionSchema, noteKey } from '../agents/decision';
 import { endOfDayRefusal, endOfDayTools } from '../agents/endOfDay';
 import { newLifeOpening } from '../agents/lifeText';
 import { systemPromptFor } from '../agents/prompt';
@@ -481,7 +481,7 @@ export class RunController {
       const provider = deps.providerFor(a);
       this.providers.set(a.id, provider);
       const mind = new AgentMind({
-        agent: a, provider, schema: decisionSchema(tools, cfg.askMood), thinking: cfg.thinking, askMood: cfg.askMood,
+        agent: a, provider, schema: decisionSchema(tools, cfg.askMood, noteKey(a.model)), thinking: cfg.thinking, askMood: cfg.askMood,
         system, sleep: deps.sleep,                           // its notebook is read with read_notebook, never sent (Task 4.6)
         ...(cfg.research ? { sampling: samplingFor(cfg, a.id), formatTrial: cfg.research.formatTrial } : {}),   // the run's research settings (R-C1, R-I1), if any
         // A decision's calls are filed under its turn's time, which its decision event has too (Line A1); an end-of-day

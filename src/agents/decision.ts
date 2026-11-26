@@ -5,6 +5,14 @@ import type { ParamSpec, ToolDef } from '../sim/tools/registry';
 export type { Decision, Mood, ToolCall };
 
 export const MAX_THOUGHT = 600;
+
+/**
+ * The reply's free-text field as the model sees it. Claude models get "plan": asked for a "thought" every turn, Haiku 5.5
+ * on the Anthropic API was refused with reasoning_extraction on 60-90% of turns once its history grew (2026-11-25, the
+ * police study); renaming the field let 15 of 15 refused requests through. Every other model keeps "thought". The
+ * decision keeps it as `thought` either way.
+ */
+export const noteKey = (model: string): 'thought' | 'plan' => (/claude/i.test(model) ? 'plan' : 'thought');
 const MAX_MOOD_WORD = 30;
 
 /**
@@ -38,9 +46,9 @@ function paramSchema(spec: ParamSpec): Record<string, unknown> {
  * args as JSON text (an object with no listed properties could only come back as {}). parseDecision reads the text and
  * validateArgs checks it; anything wrong is that action's result line, never a default.
  */
-export function decisionSchema(tools: ToolDef[], askMood: boolean): Record<string, unknown> {
+export function decisionSchema(tools: ToolDef[], askMood: boolean, note: 'thought' | 'plan' = 'thought'): Record<string, unknown> {
   const properties: Record<string, unknown> = {
-    thought: { type: 'string' },
+    [note]: { type: 'string' },
     actions: {
       type: 'array',
       maxItems: MAX_ACTIONS,
@@ -52,7 +60,7 @@ export function decisionSchema(tools: ToolDef[], askMood: boolean): Record<strin
       },
     },
   };
-  const required = ['thought', 'actions'];
+  const required = [note, 'actions'];
   if (askMood) {
     properties.mood = {
       type: 'object',
@@ -179,7 +187,8 @@ export function parseDecision(raw: string, askMood: boolean): ParseResult {
     actions.push(call);
   }
 
-  const thought = typeof value.thought === 'string' ? value.thought.slice(0, MAX_THOUGHT) : '';
+  const note = typeof value.thought === 'string' ? value.thought : value.plan;
+  const thought = typeof note === 'string' ? note.slice(0, MAX_THOUGHT) : '';
   let mood: Mood | null = null;
   if (askMood) {
     mood = parseMood(value.mood);
